@@ -215,6 +215,8 @@ exclude:
   - Z-Command.MD
   - CLAUDE.md
   - memory
+  - test
+  - .superpowers
 
 jekyll-archives:
   enabled: [categories, tags]
