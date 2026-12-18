@@ -214,6 +214,7 @@ exclude:
   - "package*.json"
   - Z-Command.MD
   - CLAUDE.md
+  - memory
 
 jekyll-archives:
   enabled: [categories, tags]

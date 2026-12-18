@@ -60,6 +60,8 @@ mermaid: true   # solo se il post ha diagrammi
 - Commenti: **Giscus** sulle Discussions della repo, categoria *Announcements*, mapping `pathname`, lingua `it`.
 - Tab: About (`_tabs/about.md`), Progetti (`_tabs/projects.md`, scritta a mano dai repo pubblici di GitHub), più quelle standard.
 - `Z-Command.MD` contiene appunti locali ed è escluso dalla build.
+- `memory/` contiene file di memoria sui progetti personali (logica, decisioni, stato), uno per progetto. È esclusa dalla build ma è nella repo pubblica, quindi vale l'anonimizzazione. Indice:
+  - `memory/second-brain-template.md`: template pubblico di second brain mantenuto da un LLM (pattern di Karpathy, skill di Claude Code).
 
 ## Build, verifica, deploy
 
@@ -83,6 +85,8 @@ Dai casi reali delle ultime settimane, non ancora scritti:
 - **Verso il secretless**: Function verso ACR e Storage con managed identity, outbound su VNet, permessi per GitHub Actions.
 - **Workbook di Application Insights** con parametri (intervallo temporale, filtri per tabella).
 
+Serie a parte (non `azure-dal-campo`) sul **second brain con Claude Code**: la repo pubblica `second-brain-template`. Contesto completo e scaletta di 5 articoli in `memory/second-brain-template.md`; leggilo prima di scriverne uno.
+
 Per trovarne altri: le sessioni di Claude Code sono in `~/.claude/projects/` (file `.jsonl`, una cartella per progetto).
 
 ## Da fare
@@ -103,5 +107,10 @@ Per trovarne altri: le sessioni di Claude Code sono in `~/.claude/projects/` (fi
 | 2026-10-09 | WEBSITES_ENABLE_APP_SERVICE_STORAGE | Function su immagine ACR: il mount su `/home` copre `wwwroot`, 0 function caricate |
 | 2026-10-12 | Un Bicep per domarli tutti | metafora del Signore degli Anelli: un entry point con moduli vs un template per risorsa (pro/contro); caso reale: `appSettings` opzionale per singola Logic App, Key Vault reference, guard contro l'override delle settings di piattaforma |
 | 2026-10-26 | L'ordine degli addendi cambia il content share | `WEBSITE_CONTENTSHARE` calcolato dall'`index` del loop Bicep: app inserite in mezzo all'array spostano le altre su share vuoti (0 function); fix con `ContentShareIndex` fisso, tipo obbligatorio, check duplicati con `fail()`, what-if; buco negli alert |
+| 2026-11-07 | Il base64 che non ti serviva | recuperare secret da una pipeline GitHub con echo+base64 aggira il mascheramento = esfiltrazione; ma 4 su 5 non erano segreti (clientId/tenantId/subId si leggono da Azure); il clientSecret perso si affianca con `az ad app credential reset --append` senza rompere i consumer |
+| 2026-11-18 | Le revisioni di APIM gestite dalla pipeline | revisioni APIM da pipeline (numero "ultimo+1" per ambiente, current solo se il deploy riesce, rollback via revisioni vecchie, pulizia a 10); template condivisi + una cartella per API; what-if su dev e prd nella Summary; prod deve essere strutturalmente uguale a dev perché il what-if valga |
+| 2026-11-28 | Approvare il deploy che hai visto davvero | deploy incrementale da un solo Bicep: il job preview compila template+bicepparam in JSON, ci fa il what-if e li carica come artifact; il job deploy (dietro environment GitHub con required reviewers) scarica gli STESSI JSON e li applica; così approvi il diff che hai visto; check custom per i collegamenti esterni che il what-if non vede |
+| 2026-12-11 | La bolletta di Log Analytics triplicata | ingestione da 1,6 a 5,3 GB/giorno: l'extension bundle `[1.*, 2.0.0)` aggiorna il runtime Logic App, che logga `WorkflowDispatcher` a Information; conto run × dispatch × righe × KB; fix `host.json`, `HttpClient` a Warning, polling a Debug |
+| 2026-12-18 | Log Analytics a dieta | DCR `WorkspaceTransforms` trovata nel portale e portata in Bicep (`.kql` con `loadTextContent`); regola d'oro: solo righe riuscite o sotto Warning; simulazione sui dati reali, quirk del what-if, workbook adattato; −54% e ~820 MB/giorno stimati in più (deploy finale non ancora misurato) |
 
 Aggiorna questa tabella a ogni nuovo post.
