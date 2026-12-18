@@ -29,7 +29,7 @@ Blog personale di Enrico Aquilano: https://EnrAqu.github.io
 ## Anonimizzazione (obbligatoria)
 
 I casi vengono da progetti di clienti. Nei post **non** devono comparire:
-- nomi di clienti o progetti, nomi di resource group, app, registry, database, stored procedure;
+- nomi di clienti o progetti, nome dell'azienda per cui lavoro, nomi di resource group, app, registry, database, stored procedure;
 - tag di immagini, ID, URL interni, credenziali, region specifiche se non necessarie.
 
 Usa placeholder (`<nome-function-app>`, `<nome-db>`) o descrizioni generiche ("la stored procedure dei prodotti").
