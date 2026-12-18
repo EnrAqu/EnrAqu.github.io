@@ -336,6 +336,26 @@ class SiteTest < Minitest::Test
     end
   end
 
+  # --- Task 8 ---------------------------------------------------------------
+
+  def test_search_index_valid
+    index = JSON.parse(File.read(File.join(SITE, "search.json")))
+    assert_equal posts_front_matter.size, index.size
+    keys = %w[title url date categories tags excerpt emoji color]
+    index.each do |e|
+      assert_empty keys - e.keys, "chiavi mancanti in #{e['url']}"
+      refute_includes e["excerpt"], "<", "HTML nell'estratto di #{e['url']}"
+      assert_operator e["excerpt"].size, :<=, 201
+    end
+  end
+
+  def test_search_dialog_present
+    all_html_pages.each do |path, doc|
+      refute_nil doc.at("dialog#search input[type=search]"), "dialog di ricerca mancante in #{path}"
+      refute_nil doc.at("header.site-header button[data-search-open]"), "pulsante di ricerca mancante in #{path}"
+    end
+  end
+
   def test_toc_present
     doc = page(BOLLETTA)
     refute_nil doc.at("nav.toc")

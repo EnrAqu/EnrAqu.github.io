@@ -1,0 +1,73 @@
+.search-open {
+  font: 12px var(--mono);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.search-open:hover { color: var(--fg); border-color: var(--azure); }
+.search-open kbd { font: inherit; opacity: .7; margin-left: 6px; }
+@media (max-width: 720px) { .search-open kbd { display: none; } }
+
+.search {
+  width: min(640px, calc(100vw - 32px));
+  margin: 12vh auto auto;
+  padding: 0;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 60%);
+}
+.search::backdrop { background: rgb(1 4 9 / 55%); backdrop-filter: blur(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .search[open] { animation: search-in .25s var(--ease); }
+  @keyframes search-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+}
+
+.search-box { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.search-prompt { font: 13px var(--mono); color: var(--green); white-space: nowrap; }
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  font: 15px var(--mono);
+  color: var(--strong);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search kbd {
+  font: 11px var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin: 0 2px;
+}
+
+.search-results { list-style: none; margin: 0; padding: 6px; max-height: 55vh; overflow-y: auto; }
+.search-results a {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  color: var(--fg);
+  text-decoration: none;
+}
+.search-results [aria-selected="true"] a,
+.search-results a:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-left-color: var(--c);
+}
+.sr-title { font-size: 14px; font-weight: 600; color: var(--strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-meta { font: 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+@media (max-width: 560px) { .sr-meta { display: none; } }
+.search-empty { padding: 14px 12px; font: 13px var(--mono); color: var(--muted); }
+.search-hint { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }

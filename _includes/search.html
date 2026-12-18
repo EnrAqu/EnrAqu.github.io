@@ -1,0 +1,11 @@
+<dialog id="search" class="search" aria-label="Cerca nel blog" data-index="{{ '/search.json' | relative_url }}">
+  <form method="dialog" class="search-box">
+    <label class="search-prompt" for="search-input">grep -i</label>
+    <input id="search-input" type="search" placeholder="bicep, timeout, log analytics…" autocomplete="off" spellcheck="false"
+           role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list">
+    <kbd>esc</kbd>
+  </form>
+  <ol id="search-results" class="search-results" role="listbox"></ol>
+  <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> per muoverti · <kbd>invio</kbd> per aprire</p>
+</dialog>
+<script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>
