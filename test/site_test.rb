@@ -250,6 +250,26 @@ class SiteTest < Minitest::Test
     assert_match(/\.prompt-warning\{--pc:var\(--yellow\)\}/, css.gsub(/\s+/, ""))
   end
 
+  # senza questa regola Safari su iPhone ingrandisce il codice ma non i numeri di riga
+  def test_ios_does_not_inflate_text
+    assert_match(/html\{[^}]*-webkit-text-size-adjust:100%/, css.gsub(/\s+/, ""))
+  end
+
+  # rouge annida un <pre> per i numeri e uno per il codice dentro il <pre> esterno:
+  # il padding va solo su quello esterno, altrimenti si somma
+  def test_code_padding_only_on_outer_pre
+    flat = css.gsub(/\s+/, "")
+    assert_match(/\.highlight>pre\{[^}]*padding:/, flat)
+    refute_match(/\.highlightpre\{[^}]*padding/, flat)
+  end
+
+  def test_mermaid_zoom
+    js = File.read(File.join(SITE, "assets/js/mermaid-init.js"))
+    assert_includes js, "showModal"
+    assert_includes js, "aria-label"
+    assert_includes css, ".diagram-zoom"
+  end
+
   def test_mermaid_only_where_needed
     assert page(BOLLETTA).css("script[src]").any? { |s| s["src"].include?("mermaid") }
     refute page("/about/").css("script[src]").any? { |s| s["src"].include?("mermaid") }

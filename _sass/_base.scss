@@ -1,6 +1,11 @@
 * { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html {
+  background: var(--bg);
+  /* Safari su iPhone altrimenti ingrandisce da solo il testo nei blocchi che scorrono (codice) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;

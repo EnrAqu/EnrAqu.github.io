@@ -17,7 +17,7 @@ div.highlighter-rouge::before {
   color: #8b949e;
 }
 .highlight { margin: 0; }
-.highlight pre {
+.highlight > pre {
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
@@ -25,12 +25,15 @@ div.highlighter-rouge::before {
   color: #e6edf3;
   background: none;
 }
+/* rouge annida altri due <pre> (numeri e codice): stesso font, così le righe combaciano */
+.highlight pre pre { margin: 0; font: inherit; background: none; }
 .highlight table.rouge-table { border-collapse: collapse; margin: 0; width: auto; display: table; font-size: inherit; }
 .highlight table.rouge-table td { padding: 0; border: 0; }
 .highlight tbody tr:hover { background: none; }
 .highlight .rouge-gutter pre { color: #7d8590; text-align: right; padding-right: 4px; user-select: none; }
 .highlight .rouge-code pre { padding-left: 12px; }
-div.highlighter-rouge[data-lang] .highlight pre { padding-top: 32px; }
+div.highlighter-rouge[data-lang] .highlight > pre { padding-top: 36px; }
+@media (max-width: 720px) { .highlight > pre { font-size: 12.5px; padding-inline: 12px; } }
 
 .code-copy {
   position: absolute;

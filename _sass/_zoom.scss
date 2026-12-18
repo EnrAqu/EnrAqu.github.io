@@ -1,0 +1,63 @@
+/* Diagrammi Mermaid: si aprono a tutto schermo (mermaid-init.js) */
+.mermaid-wrap { position: relative; }
+.mermaid-wrap.zoomable { cursor: zoom-in; padding-top: 40px; }
+
+.zoom-open,
+.diagram-zoom button {
+  font: 11px var(--mono);
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.zoom-open { position: absolute; top: 8px; right: 8px; }
+.mermaid-wrap:hover .zoom-open,
+.diagram-zoom button:hover { color: var(--strong); border-color: var(--azure); }
+
+.diagram-zoom {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+  color: var(--fg);
+}
+.diagram-zoom[open] { display: flex; flex-direction: column; }
+.diagram-zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.diagram-zoom-bar output { min-width: 5ch; text-align: center; margin-left: auto; }
+.diagram-zoom button { font-size: 15px; min-width: 44px; min-height: 40px; }
+
+.diagram-zoom-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  outline: none;
+}
+/* margin: auto centra senza tagliare i bordi quando il diagramma è più grande dello schermo */
+.diagram-zoom-view svg { flex: none; margin: auto; }
+
+html:has(.diagram-zoom[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-zoom[open] { animation: zoom-in .25s var(--ease); }
+  @keyframes zoom-in { from { opacity: 0; transform: scale(.97); } }
+}
