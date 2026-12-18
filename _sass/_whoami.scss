@@ -49,7 +49,7 @@
   border: 3px solid var(--c);
   background: var(--panel);
 }
-.commit a { color: var(--strong); font-size: 14px; font-weight: 600; text-decoration: none; }
+.commit a { overflow-wrap: anywhere; color: var(--strong); font-size: 14px; font-weight: 600; text-decoration: none; }
 .commit a:hover { color: var(--c); }
 .commit span { display: block; font: 11.5px var(--mono); color: var(--muted); }
 .commit code { color: var(--orange); }

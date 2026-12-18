@@ -8,11 +8,11 @@
 {%- if include.tag == "header" -%}
 <header class="repo repo-head" style="view-transition-name: repo-{{ rname }}">
   <div class="repo-top"><span>{{ pr.badge }} public</span><span class="stars">⭐ <span data-gh-stars="{{ pr.repo }}"></span></span></div>
-  <h1 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title }}</h1>
+  <h1 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title | escape }}</h1>
 {%- else -%}
 <a class="repo rise" href="{{ pr.url | relative_url }}" style="--d:{{ include.delay | default: 0 }}s; view-transition-name: repo-{{ rname }}">
   <div class="repo-top"><span>{{ pr.badge }} public</span><span class="stars">⭐ <span data-gh-stars="{{ pr.repo }}"></span></span></div>
-  <h2 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title }}</h2>
+  <h2 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title | escape }}</h2>
 {%- endif %}
   <p>{{ pr.summary }}</p>
   <div class="repo-lang">

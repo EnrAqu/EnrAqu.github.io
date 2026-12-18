@@ -14,7 +14,7 @@ layout: default
     <li>
       <a class="archive-entry" href="{{ p.url | relative_url }}" style="--c:{{ post_color }}">
         <time datetime="{{ p.date | date_to_xmlschema }}">{% include date-it.html date=p.date %}</time>
-        <span class="archive-title"><span class="archive-icon" aria-hidden="true">{{ post_emoji }}</span>{{ p.title }}</span>
+        <span class="archive-title"><span class="archive-icon" aria-hidden="true">{{ post_emoji }}</span>{{ p.title | escape }}</span>
       </a>
     </li>
     {%- endfor %}

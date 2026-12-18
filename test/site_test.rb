@@ -39,11 +39,12 @@ class SiteTest < Minitest::Test
     @css ||= File.read(File.join(SITE, "assets/css/main.css"))
   end
 
-  # front matter di tutti i post, per confrontare i numeri calcolati da Jekyll
+  # front matter dei post pubblicati, per confrontare i numeri calcolati da Jekyll
+  # (che salta i post con data futura e quelli con published: false)
   def posts_front_matter
     @posts_front_matter ||= Dir.glob(File.join(ROOT, "_posts/*.md")).sort.map do |f|
       YAML.safe_load(File.read(f)[/\A---\n(.*?)\n---/m, 1], permitted_classes: [Date, Time])
-    end
+    end.reject { |p| p["published"] == false || p["date"].to_time > Time.now }
   end
 
   def config
@@ -126,11 +127,69 @@ class SiteTest < Minitest::Test
     refute_match(/\.rise[^{]*\{[^}]*animation/, outside, ".rise ha un'animazione fuori dal media query")
   end
 
+  # solo gli asset: un post può parlare di Chirpy
   def test_no_chirpy_left
     all_html_pages.each do |path, doc|
-      html = doc.to_html
-      refute html.match?(/chirpy/i), "residuo di Chirpy in #{path}"
-      refute html.include?("/assets/lib/"), "riferimento a /assets/lib/ in #{path}"
+      doc.css("script[src], link[href]").map { |e| e["src"] || e["href"] }.each do |url|
+        refute_match(%r{chirpy|/assets/lib/}i, url, "residuo di Chirpy in #{path}")
+      end
+    end
+  end
+
+  # Il service worker di Chirpy è ancora nel browser di chi ha visitato il vecchio sito e serve
+  # la vecchia home dalla cache: solo uno script nuovo allo stesso URL lo può disinstallare.
+  def test_old_service_worker_is_replaced_by_a_kill_switch
+    sw = File.join(SITE, "sw.min.js")
+    assert File.exist?(sw), "manca /sw.min.js"
+    js = File.read(sw)
+    %w[skipWaiting caches.delete unregister navigate].each { |w| assert_includes js, w }
+    refute_match(/addEventListener\(\s*['"]fetch/, js, "non deve intercettare le richieste")
+  end
+
+  def test_js_only_buttons_hidden_without_js
+    assert_match(/:root:not\(\[data-theme\]\)\s*\.site-tools\s*\{[^}]*display:\s*none/, css)
+  end
+
+  def luminance(hex)
+    r, g, b = hex.delete("#").scan(/../).first(3).map do |c|
+      v = c.to_i(16) / 255.0
+      v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055)**2.4
+    end
+    0.2126 * r + 0.7152 * g + 0.0722 * b
+  end
+
+  def contrast(a, b)
+    hi, lo = [luminance(a), luminance(b)].sort.reverse
+    (hi + 0.05) / (lo + 0.05)
+  end
+
+  def test_category_colors_are_readable_in_both_themes
+    colors = YAML.load_file(File.join(ROOT, "_data/categories.yml")).transform_values { |c| c["color"] }
+    %w[dark light].each do |theme|
+      block = css[/:root\[data-theme="?#{theme}"?\]\s*\{([^}]*)\}/, 1]
+      tokens = block.scan(/(--[\w-]+):\s*(#\h{6})\b/).to_h
+      colors.each do |cat, color|
+        name = color[/\Avar\((--[\w-]+)\)\z/, 1]
+        refute_nil name, "#{cat}: usa un token di _tokens.scss, non #{color}"
+        %w[--bg --panel].each do |bg|
+          ratio = contrast(tokens.fetch(name), tokens.fetch(bg))
+          assert_operator ratio, :>=, 4.5, "#{cat} su #{bg}, tema #{theme}: #{ratio.round(2)}"
+        end
+      end
+    end
+  end
+
+  # un titolo come "Perché List<string>" non deve diventare un tag
+  def test_titles_are_escaped_in_templates
+    Dir.glob(File.join(ROOT, "{_includes,_layouts}/*.html")).each do |f|
+      refute_match(/\{\{\s*(p|page|pr)\.title\s*\}\}/, File.read(f), "titolo senza escape in #{File.basename(f)}")
+    end
+  end
+
+  def test_long_words_wrap_in_lists
+    %w[.archive-title .commit\ a].each do |sel|
+      rules = css.scan(/(?:\A|[},])\s*#{Regexp.escape(sel)}\s*\{([^}]*)\}/).flatten.join
+      assert_match(/overflow-wrap:\s*anywhere/, rules, sel)
     end
   end
 
@@ -212,7 +271,7 @@ class SiteTest < Minitest::Test
 
   def test_home_has_nine_tiles_and_page2
     assert_equal 9, page("/").css("a.tile").size
-    assert_equal posts_front_matter.size - 9, page("/page2/").css("a.tile").size
+    assert_equal [posts_front_matter.size - 9, 9].min, page("/page2/").css("a.tile").size
     assert page("/").css("a").any? { |a| a["href"] == "/page2/" }, "manca il link a /page2/"
   end
 
@@ -262,7 +321,10 @@ class SiteTest < Minitest::Test
   end
 
   def test_category_page_lists_its_posts
-    assert_equal 2, page("/categories/monitoring/").css("a.tile").size
+    category_counts.each do |name, count|
+      slug = name.downcase.gsub(/[^\p{L}\p{N}]+/, "-")
+      assert_equal count, page("/categories/#{slug}/").css("a.tile").size, name
+    end
   end
 
   def test_tags_and_archives_render
@@ -301,9 +363,10 @@ class SiteTest < Minitest::Test
     assert_includes commits.last.text, "initial commit"
   end
 
+  # cifre dei clienti ed email non vanno nella pagina (i titoli dei post possono contenere numeri)
   def test_whoami_no_private_or_client_data
-    text = page("/about/").at("main").text
-    %w[@].each { |w| refute_includes text, w }
+    text = page("/about/").css(".term, .whoami-text").text
+    refute_match(/\d+\s?%|\d+\s?M\b/, text, "cifre di clienti")
     refute_match(/[\w.+-]+@[\w-]+\.\w+/, text, "email nel contenuto della pagina")
   end
 
@@ -311,7 +374,8 @@ class SiteTest < Minitest::Test
 
   def test_projects_cards_link_to_detail
     hrefs = page("/projects/").css("a.repo").map { |a| a["href"] }
-    assert_equal ["/projects/bookstackdocker/", "/projects/utilities/"], hrefs
+    expected = Dir.glob(File.join(ROOT, "_projects/*.md")).map { |f| "/projects/#{File.basename(f, '.md')}/" }
+    assert_equal expected.sort, hrefs.sort
   end
 
   def test_repo_card_matches_detail_header
@@ -350,6 +414,12 @@ class SiteTest < Minitest::Test
       refute_includes e["excerpt"], "<", "HTML nell'estratto di #{e['url']}"
       assert_operator e["excerpt"].size, :<=, 201
     end
+  end
+
+  def test_search_index_covers_full_text
+    hit = JSON.parse(File.read(File.join(SITE, "search.json"))).find { |e| e["url"] == BOLLETTA }
+    assert_includes hit["content"].to_s, "WorkflowDispatcher"
+    refute_match(/1 2 3 4/, hit["content"], "numeri di riga del codice nell'indice")
   end
 
   def test_search_dialog_present

@@ -100,5 +100,6 @@
 }
 .archive-entry:hover { background: var(--panel); text-decoration: none; }
 .archive-entry time { font: 12.5px var(--mono); color: var(--muted); padding-top: 2px; }
-@media (max-width: 560px) { .archive-entry { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 560px) { .archive-entry { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.archive-title { min-width: 0; overflow-wrap: anywhere; }
 .archive-icon { margin-right: .5em; }

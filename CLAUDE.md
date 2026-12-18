@@ -58,9 +58,10 @@ mermaid: true   # solo se il post ha diagrammi
   - `_includes/`: pezzi riusabili (`post-tile`, `category-tile`, `repo-card`, `nav`, `search`, `toc`, `giscus`, `mermaid`…);
   - `_sass/`: un partial per area, tutti importati da `assets/css/main.scss`. Colori e font stanno in `_tokens.scss`, per tema chiaro e scuro;
   - `assets/js/`: script piccoli e indipendenti, senza build.
-- **Categorie:** colore, emoji e descrizione stanno in `_data/categories.yml`. Quando nasce una categoria nuova, aggiungila lì, altrimenti usa grigio e 📝. Il colore del post viene dall'**ultima** categoria.
+- **Categorie:** colore, emoji e descrizione stanno in `_data/categories.yml`. Il colore è un token di `_tokens.scss` (un test controlla il contrasto nei due temi). Quando nasce una categoria nuova, aggiungila lì, altrimenti usa grigio e 📝. Il colore del post viene dall'**ultima** categoria.
 - **Transizioni:** View Transitions tra pagine. La tessera e l'intestazione della pagina di arrivo devono avere lo stesso `view-transition-name`, unico in ogni pagina: un duplicato annulla tutta la transizione.
 - **Animazioni** sempre dentro `@media (prefers-reduced-motion: no-preference)`. Senza JS ogni pagina deve restare leggibile.
+- `sw.min.js` disinstalla il service worker di Chirpy dai browser dei vecchi visitatori: tienilo almeno fino a metà 2027.
 - **Ricerca:** `search.json` + `assets/js/search.js` (`⌘K`, `Ctrl+K`, `/`).
 - `Gemfile.lock` è versionato: CI e locale usano le stesse versioni.
 - `jekyll s` non rilegge `_config.yml`: dopo averlo modificato, riavvialo.

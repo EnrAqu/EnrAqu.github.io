@@ -9,7 +9,7 @@
   transition: border-color .2s, color .2s;
 }
 .search-open:hover { color: var(--fg); border-color: var(--azure); }
-.search-open kbd { font: inherit; opacity: .7; margin-left: 6px; }
+.search-open kbd { font: inherit; margin-left: 6px; }
 @media (max-width: 720px) { .search-open kbd { display: none; } }
 
 .search {

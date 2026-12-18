@@ -1,0 +1,14 @@
+{%- comment -%}
+  Uso: {% capture testo %}{% include plain-text.html content=p.content %}{% endcapture %}
+  Testo del contenuto senza tag e senza i numeri di riga dei blocchi di codice.
+{%- endcomment -%}
+{%- assign _parts = include.content | split: '<td class="rouge-gutter gl">' -%}
+{%- capture _html -%}
+{%- for _part in _parts -%}
+  {%- if forloop.first -%}{{ _part }}{%- else -%}
+    {%- assign _gutter = _part | split: "</td>" | first | append: "</td>" -%}
+    {{ _part | remove_first: _gutter }}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{ _html | strip_html | normalize_whitespace }}

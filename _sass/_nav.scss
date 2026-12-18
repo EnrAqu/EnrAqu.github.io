@@ -53,6 +53,9 @@
 }
 .site-tools button:hover { color: var(--strong); border-color: var(--azure); }
 
+/* tema e ricerca funzionano solo con JS, che imposta data-theme */
+:root:not([data-theme]) .site-tools { display: none; }
+
 /* il pulsante mostra il tema verso cui si passa, senza bisogno di JS */
 :root[data-theme="dark"] .theme-toggle .to-dark,
 :root[data-theme="light"] .theme-toggle .to-light { display: none; }

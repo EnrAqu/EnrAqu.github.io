@@ -29,13 +29,13 @@ APIM:
   desc: "API Management, revisioni e policy."
 Functions:
   emoji: "⚡"
-  color: "#79c0ff"
+  color: "var(--sky)"
   desc: "Azure Functions dal campo."
 SQL:
   emoji: "🗄️"
-  color: "#56d4dd"
+  color: "var(--teal)"
   desc: "Database, query plan e timeout."
 Microservices:
   emoji: "🧱"
-  color: "#ff7b72"
+  color: "var(--red)"
   desc: "Sistemi distribuiti e code."

@@ -26,12 +26,24 @@
   sync();
   wide.addEventListener('change', sync);
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.remove('active'));
-      links.get(e.target).classList.add('active');
-    });
-  }, { rootMargin: '-15% 0px -75% 0px' });
-  headings.forEach((h) => io.observe(h));
+  // sezione attiva: l'ultimo titolo già passato sotto l'header (scroll-margin-top: 90px)
+  const LINE = 100;
+  let queued = false;
+  function update() {
+    queued = false;
+    let current = null;
+    headings.forEach((h) => { if (h.getBoundingClientRect().top <= LINE) current = h; });
+    // in fondo alla pagina gli ultimi titoli non arrivano in cima: vale quello appena cliccato, o l'ultimo
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      const target = headings.find((h) => h.id === decodeURIComponent(location.hash.slice(1)));
+      const visible = target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < innerHeight;
+      current = visible ? target : headings[headings.length - 1];
+    }
+    links.forEach((a, h) => a.classList.toggle('active', h === current));
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('hashchange', queue);
+  update();
 })();

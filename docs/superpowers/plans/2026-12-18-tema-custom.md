@@ -194,7 +194,7 @@
   - `test_whoami_terminal_text_present_without_js`: il `<pre>` del terminale contiene, già nell'HTML, `"mestiere": "Solution Architect & Senior .NET / Azure Engineer"` e `"carburante": "☕"`.
   - `test_whoami_counters_computed`: `[data-count]` vale, nell'ordine, il numero di post, il numero di categorie distinte e il numero di post con il tag `azure-dal-campo`, calcolati nel test dai front matter di `_posts/*.md`.
   - `test_whoami_gitlog_lists_all_posts`: `.commit` ha tanti elementi quanti post, dal più recente al più vecchio; l'ultimo ha l'etichetta `initial commit`.
-  - `test_whoami_no_private_or_client_data`: il testo della pagina non contiene dati di clienti né `@`.
+  - `test_whoami_no_private_or_client_data`: il testo della pagina non contiene cifre di clienti né email.
 - [ ] **Step 2: Esegui VERIFY.** Expected: FAIL.
 - [ ] **Step 3: Implementa.** `whoami.js` "ridigita" il contenuto del `<pre>`: lo svuota e lo riscrive carattere per carattere (circa 16 ms a carattere, 90 ms sugli a capo), con evidenziazione delle chiavi, delle stringhe e dei commenti `#`. Lo fa solo se il movimento è consentito; altrimenti lascia il testo com'è. Contatori da 0 al valore in ~0,9 s, avviati da un `IntersectionObserver`. Layout a due colonne sopra i 900px: terminale a sinistra; contatori, testo umano e `git log` a destra.
 - [ ] **Step 4: Esegui VERIFY.** Expected: PASS.

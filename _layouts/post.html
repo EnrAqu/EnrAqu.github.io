@@ -3,11 +3,11 @@ layout: default
 body_class: is-post
 ---
 {%- include post-style.html post=page -%}
-{%- assign slug = page.slug -%}
+{%- assign slug = page.slug | slugify -%}
 <article class="post">
   <header class="post-head" style="--c:{{ post_color }}; view-transition-name: post-{{ slug }}">
     <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>
-    <h1 style="view-transition-name: post-title-{{ slug }}">{{ page.title }}</h1>
+    <h1 style="view-transition-name: post-title-{{ slug }}">{{ page.title | escape }}</h1>
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-it.html date=page.date %}</time>
       <span class="dim">·</span> {% include reading-time.html content=content %}

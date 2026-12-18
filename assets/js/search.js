@@ -19,11 +19,14 @@
             ...p,
             nTitle: norm(p.title),
             nTax: norm(p.categories.join(' ') + ' ' + p.tags.join(' ')),
-            hay: norm([p.title, p.categories.join(' '), p.tags.join(' '), p.excerpt].join(' ')),
+            hay: norm([p.title, p.categories.join(' '), p.tags.join(' '), p.content].join(' ')),
           }));
           render();
         })
-        .catch(() => { list.innerHTML = '<li class="search-empty">indice non disponibile 🙃</li>'; });
+        .catch(() => {
+          loading = null; // alla prossima apertura si riprova
+          list.innerHTML = '<li class="search-empty">indice non disponibile 🙃</li>';
+        });
     }
     return loading;
   }
@@ -40,7 +43,7 @@
     if (!index) { list.innerHTML = '<li class="search-empty">carico l\'indice…</li>'; return; }
     const q = norm(input.value.trim());
     const terms = q.split(/\s+/).filter(Boolean);
-    // punteggio: titolo > categorie/tag > estratto; a parità, il più recente (l'indice è già in ordine di data)
+    // punteggio: titolo > categorie/tag > testo; a parità, il più recente (l'indice è già in ordine di data)
     const score = (p) => terms.reduce((n, t) => n + (p.nTitle.includes(t) ? 4 : p.nTax.includes(t) ? 2 : 1), 0);
     const hits = index
       .filter((p) => terms.every((t) => p.hay.includes(t)))

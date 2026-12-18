@@ -5,14 +5,14 @@
 {%- endcomment -%}
 {%- assign p = include.post -%}
 {%- include post-style.html post=p -%}
-{%- assign slug = p.slug -%}
+{%- assign slug = p.slug | slugify -%}
 {%- assign intro = p.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncatewords: 24, "…" -%}
 <a class="tile rise" href="{{ p.url | relative_url }}" style="--c:{{ post_color }}; --d:{{ include.delay | default: 0 }}s; view-transition-name: post-{{ slug }}">
   <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>
-  <h2 style="view-transition-name: post-title-{{ slug }}">{{ p.title }}</h2>
+  <h2 style="view-transition-name: post-title-{{ slug }}">{{ p.title | escape }}</h2>
   <p>{{ intro }}</p>
   <div class="tile-meta">
-    <span class="pill">{{ post_cat | downcase }}</span>
+    {% if post_cat %}<span class="pill">{{ post_cat | downcase }}</span>{% endif %}
     <span>{% include date-it.html date=p.date %} · {% include reading-time.html content=p.content %}</span>
   </div>
 </a>
