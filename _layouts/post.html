@@ -1,5 +1,36 @@
 ---
 layout: default
+body_class: is-post
 ---
-<!-- provvisorio: sostituito nel task 3 -->
-<article><h1>{{ page.title }}</h1>{{ content }}</article>
+{%- include post-style.html post=page -%}
+{%- assign slug = page.slug -%}
+<article class="post">
+  <header class="post-head" style="--c:{{ post_color }}; view-transition-name: post-{{ slug }}">
+    <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>
+    <h1 style="view-transition-name: post-title-{{ slug }}">{{ page.title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-it.html date=page.date %}</time>
+      <span class="dim">·</span> {% include reading-time.html content=content %}
+      {%- for c in page.categories %}
+      {%- assign cd = site.data.categories[c] %}
+      <a class="pill" style="--c:{{ cd.color | default: 'var(--muted)' }}" href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c | downcase }}</a>
+      {%- endfor %}
+    </div>
+    {%- if page.tags.size > 0 %}
+    <div class="post-tags">
+      {%- for t in page.tags %}
+      <a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ t | slugify }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </header>
+
+  <div class="post-layout">
+    <div class="post-body prose">{{ content }}</div>
+    {%- if page.toc %}{% include toc.html %}{% endif %}
+  </div>
+
+  {%- if page.comments and site.comments.provider == "giscus" %}{% include giscus.html %}{% endif %}
+</article>
+<script src="{{ '/assets/js/code-copy.js' | relative_url }}" defer></script>
+{%- if page.mermaid %}{% include mermaid.html %}{% endif %}

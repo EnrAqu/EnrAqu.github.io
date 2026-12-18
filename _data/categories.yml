@@ -1,0 +1,41 @@
+# Emoji, colore e descrizione per categoria: li leggono tessere, intestazioni dei post e pagina Categorie.
+# Un post prende quelli della sua categoria più specifica (l'ultima della lista).
+# Una categoria che manca qui usa i default: emoji 📝 e colore var(--muted).
+# Quando nasce una categoria nuova, aggiungila qui.
+
+Azure:
+  emoji: "☁️"
+  color: "var(--azure)"
+  desc: "Tutto quello che succede sul cloud di Microsoft."
+Bicep:
+  emoji: "💪"
+  color: "var(--orange)"
+  desc: "Infrastruttura come codice, e le sue sorprese."
+Monitoring:
+  emoji: "📈"
+  color: "var(--yellow)"
+  desc: "Log, metriche e bollette che salgono."
+DevOps:
+  emoji: "🚀"
+  color: "var(--green)"
+  desc: "Pipeline, approvazioni e deploy."
+Security:
+  emoji: "🔐"
+  color: "var(--pink)"
+  desc: "Secret, credenziali e permessi."
+APIM:
+  emoji: "🧩"
+  color: "var(--purple)"
+  desc: "API Management, revisioni e policy."
+Functions:
+  emoji: "⚡"
+  color: "#79c0ff"
+  desc: "Azure Functions dal campo."
+SQL:
+  emoji: "🗄️"
+  color: "#56d4dd"
+  desc: "Database, query plan e timeout."
+Microservices:
+  emoji: "🧱"
+  color: "#ff7b72"
+  desc: "Sistemi distribuiti e code."

@@ -1,0 +1,87 @@
+/* ---------- intestazione del post (stessi view-transition-name della tessera) ---------- */
+.post-head {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--c);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 32px);
+  margin-bottom: 36px;
+}
+.post-icon { display: inline-block; font-size: 44px; line-height: 1; }
+.post-head h1 {
+  font: 700 clamp(26px, 4.4vw, 38px)/1.15 var(--sans);
+  letter-spacing: -.5px;
+  margin: 14px 0 12px;
+  width: fit-content;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font: 12.5px var(--mono);
+  color: var(--muted);
+}
+.pill {
+  font: 700 11px var(--mono);
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: var(--c, var(--azure));
+  color: var(--bg);
+  text-decoration: none;
+}
+.pill:hover { filter: brightness(1.1); }
+.post-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font: 12px var(--mono); }
+.post-tags a { color: var(--muted); text-decoration: none; }
+.post-tags a:hover { color: var(--c); }
+
+/* l'H1 del corpo ripete il titolo, già nell'intestazione: resta nell'HTML ma non si vede */
+.post-body > h1:first-child { display: none; }
+
+/* ---------- corpo + indice ---------- */
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; }
+.post-body { max-width: 740px; width: 100%; margin: 0 auto; }
+.toc-wrap { order: -1; max-width: 740px; width: 100%; margin: 0 auto 24px; }
+
+@media (min-width: 1100px) {
+  .post-layout { grid-template-columns: minmax(0, 740px) 230px; justify-content: center; }
+  .toc-wrap { order: 0; margin: 0; }
+  .toc-details { position: sticky; top: 90px; }
+}
+
+.toc-details {
+  font: 12.5px/1.5 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 12px 14px;
+}
+.toc-details summary { cursor: pointer; color: var(--muted); }
+.toc ol { list-style: none; margin: 10px 0 0; padding: 0; }
+.toc li { margin: 2px 0; }
+.toc .toc-h3 { padding-left: 14px; }
+.toc a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-left: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.toc a:hover { color: var(--strong); }
+.toc a.active { color: var(--strong); border-left-color: var(--azure); }
+
+/* ---------- commenti ---------- */
+.comments { max-width: 740px; margin: 56px auto 0; }
+.comments-title { font: 700 15px var(--mono); margin-bottom: 16px; }
+
+/* ---------- ingresso a cascata dei primi blocchi del testo ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .post-body > :nth-child(-n + 7) { animation: rise .6s var(--ease) both; }
+  .post-body > :nth-child(2) { animation-delay: .30s; }
+  .post-body > :nth-child(3) { animation-delay: .38s; }
+  .post-body > :nth-child(4) { animation-delay: .46s; }
+  .post-body > :nth-child(5) { animation-delay: .54s; }
+  .post-body > :nth-child(6) { animation-delay: .62s; }
+  .post-body > :nth-child(7) { animation-delay: .70s; }
+}

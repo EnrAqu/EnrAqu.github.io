@@ -1,0 +1,20 @@
+{%- assign g = site.comments.giscus -%}
+<section class="comments" aria-label="Commenti">
+  <h2 class="comments-title"><span class="dim">$</span> git log --comments</h2>
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ g.repo }}"
+          data-repo-id="{{ g.repo_id }}"
+          data-category="{{ g.category }}"
+          data-category-id="{{ g.category_id }}"
+          data-mapping="{{ g.mapping }}"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark"
+          data-lang="{{ g.lang }}"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+</section>
+<script src="{{ '/assets/js/giscus-theme.js' | relative_url }}" defer></script>

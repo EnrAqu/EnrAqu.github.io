@@ -1,0 +1,14 @@
+{%- comment -%}
+  Uso: {% include post-style.html post=p %}
+  Imposta post_cat, post_color e post_emoji dalla categoria più specifica (l'ultima) del post.
+  Categorie assenti da _data/categories.yml: 📝 e var(--muted).
+{%- endcomment -%}
+{%- assign post_cat = include.post.categories | last -%}
+{%- assign _pdata = site.data.categories[post_cat] -%}
+{%- if _pdata -%}
+  {%- assign post_color = _pdata.color -%}
+  {%- assign post_emoji = _pdata.emoji -%}
+{%- else -%}
+  {%- assign post_color = "var(--muted)" -%}
+  {%- assign post_emoji = "📝" -%}
+{%- endif -%}

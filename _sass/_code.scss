@@ -1,0 +1,69 @@
+/* Blocchi di codice: finestre "terminale", scure in entrambi i temi, quindi una sola palette. */
+div.highlighter-rouge {
+  position: relative;
+  margin: 0 0 1.4em;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+div.highlighter-rouge::before {
+  /* etichetta del linguaggio, presa dalla classe language-xxx */
+  content: attr(data-lang);
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font: 11px var(--mono);
+  color: #8b949e;
+}
+.highlight { margin: 0; }
+.highlight pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 13.5px/1.65 var(--mono);
+  color: #e6edf3;
+  background: none;
+}
+.highlight table.rouge-table { border-collapse: collapse; margin: 0; width: auto; display: table; font-size: inherit; }
+.highlight table.rouge-table td { padding: 0; border: 0; }
+.highlight tbody tr:hover { background: none; }
+.highlight .rouge-gutter pre { color: #484f58; text-align: right; padding-right: 4px; user-select: none; }
+.highlight .rouge-code pre { padding-left: 12px; }
+div.highlighter-rouge[data-lang] .highlight pre { padding-top: 32px; }
+
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: 11px var(--mono);
+  color: #8b949e;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s, color .2s, border-color .2s;
+}
+div.highlighter-rouge:hover .code-copy, .code-copy:focus-visible { opacity: 1; }
+.code-copy:hover { color: #e6edf3; border-color: #58a6ff; }
+@media (hover: none) { .code-copy { opacity: 1; } }
+
+/* token rouge (palette scura stile GitHub) */
+.highlight {
+  .c, .c1, .cm, .cs, .cp, .ch, .cd { color: #8b949e; font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: #ff7b72; }
+  .kt, .nc, .nn { color: #ffa657; }
+  .kc, .m, .mi, .mf, .mh, .mo, .il, .no { color: #79c0ff; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: #a5d6ff; }
+  .na, .nb, .bp, .nv, .vi, .vg, .vc { color: #79c0ff; }
+  .nf, .fm, .nx, .py { color: #d2a8ff; }
+  .nt { color: #7ee787; }
+  .nl, .nd { color: #ffa657; }
+  .o, .p { color: #e6edf3; }
+  .err { color: #f85149; }
+  .gd { color: #ffa198; background: #490202; }
+  .gi { color: #aff5b4; background: #033a16; }
+  .gh, .gu { color: #79c0ff; font-weight: 700; }
+}

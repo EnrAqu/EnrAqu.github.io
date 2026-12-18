@@ -139,4 +139,71 @@ class SiteTest < Minitest::Test
     assert_includes hrefs, "mailto:#{config.dig('social', 'email')}"
     %w[/tags/ /archives/ /feed.xml].each { |h| assert_includes hrefs, h }
   end
+
+  # --- Task 3 ---------------------------------------------------------------
+
+  BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"
+
+  def test_post_header_has_transition_names
+    doc = page(BOLLETTA)
+    slug = "la-bolletta-di-log-analytics-triplicata"
+    head = doc.at("header.post-head")
+    refute_nil head
+    assert_includes head["style"], "view-transition-name: post-#{slug}"
+    assert_includes head.at("h1")["style"], "view-transition-name: post-title-#{slug}"
+    assert_includes head.at(".post-icon")["style"], "view-transition-name: post-icon-#{slug}"
+  end
+
+  def test_post_color_comes_from_last_category
+    assert_includes page(BOLLETTA).at("header.post-head")["style"], "--c:var(--yellow)"
+  end
+
+  def test_unknown_category_falls_back_to_default
+    head = page("/posts/hello-world/").at("header.post-head")
+    assert_includes head["style"], "--c:var(--muted)"
+    assert_equal "📝", head.at(".post-icon").text.strip
+  end
+
+  def test_body_h1_is_hidden_not_removed
+    refute_nil page(BOLLETTA).at(".post-body > h1:first-child"), "l'H1 del corpo deve restare nell'HTML"
+    assert_match(/\.post-body>h1:first-child\{[^}]*display:\s*none/, css.gsub(/\s+(?=[>{])|(?<=[>{])\s+/, ""))
+  end
+
+  def test_post_meta_italian_date_and_reading_time
+    meta = page(BOLLETTA).at("header.post-head .post-meta").text
+    assert_includes meta, "11 dic 2026"
+    assert_match(/\d+ min/, meta)
+  end
+
+  def test_callouts_styled
+    refute_nil page(BOLLETTA).at("blockquote.prompt-tip")
+    %w[.prompt-tip .prompt-info .prompt-warning .prompt-danger].each { |c| assert_includes css, c }
+  end
+
+  # la regola generica dei callout non deve fissare il colore: vincerebbe sulle regole per tipo
+  def test_callout_colors_not_overridden_by_generic_rule
+    generic = css.scan(/blockquote\[class\^=["']?prompt-["']?\][^{]*\{([^}]*)\}/).flatten
+    refute_empty generic
+    generic.each { |body| refute_includes body, "--pc:", "la regola generica dei callout imposta --pc" }
+    assert_match(/\.prompt-warning\{--pc:var\(--yellow\)\}/, css.gsub(/\s+/, ""))
+  end
+
+  def test_mermaid_only_where_needed
+    assert page(BOLLETTA).css("script[src]").any? { |s| s["src"].include?("mermaid") }
+    refute page("/about/").css("script[src]").any? { |s| s["src"].include?("mermaid") }
+  end
+
+  def test_giscus_configured
+    s = page(BOLLETTA).at('script[src="https://giscus.app/client.js"]')
+    refute_nil s
+    assert_equal "EnrAqu/EnrAqu.github.io", s["data-repo"]
+    assert_equal "pathname", s["data-mapping"]
+    assert_equal "it", s["data-lang"]
+  end
+
+  def test_toc_present
+    doc = page(BOLLETTA)
+    refute_nil doc.at("nav.toc")
+    assert doc.css("script[src]").any? { |s| s["src"].end_with?("/assets/js/toc.js") }
+  end
 end
