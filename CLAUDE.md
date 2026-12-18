@@ -19,6 +19,7 @@ Blog personale di Enrico Aquilano: https://EnrAqu.github.io
   4. `## La soluzione`
   5. `## Gli effetti`, a punti con ✅ (benefici) e ⚠️ (trade-off, cose da sapere);
   6. `## TL;DR`, come callout `{: .prompt-tip }`.
+- Ogni tanto anche un **"pensiero"**: nessun incidente, solo una regola o una cosa capita con il tempo, raccontata con un esempio semplice. Struttura libera con `## TL;DR` finale, tag `pensieri` (non `azure-dal-campo`).
 - Usa le **feature del tema** per spezzare il testo:
   - callout `{: .prompt-tip }`, `{: .prompt-warning }`, `{: .prompt-info }`, `{: .prompt-danger }` sotto un blockquote;
   - diagrammi **Mermaid** (`mermaid: true` nel front matter) per catene causali e flussi;
@@ -121,6 +122,7 @@ Per trovarne altri: le sessioni di Claude Code sono in `~/.claude/projects/` (fi
 | 2026-10-26 | L'ordine degli addendi cambia il content share | `WEBSITE_CONTENTSHARE` calcolato dall'`index` del loop Bicep: app inserite in mezzo all'array spostano le altre su share vuoti (0 function); fix con `ContentShareIndex` fisso, tipo obbligatorio, check duplicati con `fail()`, what-if; buco negli alert |
 | 2026-11-02 | Il database era offline, gli ASN no | flashback di un caso di anni fa, senza numeri; idempotenza: un handler creava un ASN via endpoint e poi scriveva sul db; db offline + 5 tentativi = 5 ASN; fix con due handler e messaggio `AsnCreated`, scrittura ripetibile, chiave di idempotenza stabile |
 | 2026-11-07 | Il base64 che non ti serviva | recuperare secret da una pipeline GitHub con echo+base64 aggira il mascheramento = esfiltrazione; ma 4 su 5 non erano segreti (clientId/tenantId/subId si leggono da Azure); il clientSecret perso si affianca con `az ad app credential reset --append` senza rompere i consumer |
+| 2026-11-17 | Evento, saga, comando, aggregato. Ripeti. | pensiero: la regola evento → saga → comando → handler → aggregato → evento, uguale per saghe orchestrate/coreografate, broker e framework; esempio della pizza a domicilio |
 | 2026-11-18 | Le revisioni di APIM gestite dalla pipeline | revisioni APIM da pipeline (numero "ultimo+1" per ambiente, current solo se il deploy riesce, rollback via revisioni vecchie, pulizia a 10); template condivisi + una cartella per API; what-if su dev e prd nella Summary; prod deve essere strutturalmente uguale a dev perché il what-if valga |
 | 2026-11-28 | Approvare il deploy che hai visto davvero | deploy incrementale da un solo Bicep: il job preview compila template+bicepparam in JSON, ci fa il what-if e li carica come artifact; il job deploy (dietro environment GitHub con required reviewers) scarica gli STESSI JSON e li applica; così approvi il diff che hai visto; check custom per i collegamenti esterni che il what-if non vede |
 | 2026-12-11 | La bolletta di Log Analytics triplicata | ingestione da 1,6 a 5,3 GB/giorno: l'extension bundle `[1.*, 2.0.0)` aggiorna il runtime Logic App, che logga `WorkflowDispatcher` a Information; conto run × dispatch × righe × KB; fix `host.json`, `HttpClient` a Warning, polling a Debug |
