@@ -1,0 +1,27 @@
+{%- comment -%}
+  Uso: {% include repo-card.html project=p tag="a" delay=0.1 %}   → card cliccabile (lista)
+       {% include repo-card.html project=page tag="header" %}     → intestazione del dettaglio
+  Stessi view-transition-name nei due casi: repo-<nome> e repo-title-<nome>.
+{%- endcomment -%}
+{%- assign pr = include.project -%}
+{%- assign rname = pr.repo | downcase -%}
+{%- if include.tag == "header" -%}
+<header class="repo repo-head" style="view-transition-name: repo-{{ rname }}">
+  <div class="repo-top"><span>{{ pr.badge }} public</span><span class="stars">⭐ <span data-gh-stars="{{ pr.repo }}"></span></span></div>
+  <h1 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title }}</h1>
+{%- else -%}
+<a class="repo rise" href="{{ pr.url | relative_url }}" style="--d:{{ include.delay | default: 0 }}s; view-transition-name: repo-{{ rname }}">
+  <div class="repo-top"><span>{{ pr.badge }} public</span><span class="stars">⭐ <span data-gh-stars="{{ pr.repo }}"></span></span></div>
+  <h2 style="view-transition-name: repo-title-{{ rname }}">{{ pr.title }}</h2>
+{%- endif %}
+  <p>{{ pr.summary }}</p>
+  <div class="repo-lang">
+    {%- for l in pr.languages %}
+    <span><i style="--lc:{{ l.color }}"></i>{{ l.name }}</span>
+    {%- endfor %}
+  </div>
+{%- if include.tag == "header" %}
+</header>
+{%- else %}
+</a>
+{%- endif %}

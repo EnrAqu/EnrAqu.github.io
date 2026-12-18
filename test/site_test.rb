@@ -304,6 +304,38 @@ class SiteTest < Minitest::Test
     refute_match(/[\w.+-]+@[\w-]+\.\w+/, text, "email nel contenuto della pagina")
   end
 
+  # --- Task 7 ---------------------------------------------------------------
+
+  def test_projects_cards_link_to_detail
+    hrefs = page("/projects/").css("a.repo").map { |a| a["href"] }
+    assert_equal ["/projects/bookstackdocker/", "/projects/utilities/"], hrefs
+  end
+
+  def test_repo_card_matches_detail_header
+    page("/projects/").css("a.repo").each do |card|
+      head = page(card["href"]).at("header.repo-head")
+      refute_nil head, "intestazione mancante in #{card['href']}"
+      assert_equal vt_name(head), vt_name(card)
+      assert_equal vt_name(head.at("h1")), vt_name(card.at("h2"))
+    end
+  end
+
+  def test_detail_has_clone_command
+    doc = page("/projects/bookstackdocker/")
+    assert_includes doc.at(".term").text, "git clone https://github.com/EnrAqu/BookStackDocker.git"
+    refute_nil doc.at(".term button[data-copy]")
+  end
+
+  def test_no_fake_numbers
+    %w[/projects/ /projects/bookstackdocker/ /projects/utilities/].each do |path|
+      doc = page(path)
+      stars = doc.css("[data-gh-stars]")
+      refute_empty stars, "manca il segnaposto delle stelle in #{path}"
+      stars.each { |s| assert_equal "", s.text.strip, "numero di stelle statico in #{path}" }
+      refute doc.to_html.include?("data-gh-heatmap") && doc.at("[data-gh-heatmap]").text.strip != "", "heatmap statica in #{path}"
+    end
+  end
+
   def test_toc_present
     doc = page(BOLLETTA)
     refute_nil doc.at("nav.toc")

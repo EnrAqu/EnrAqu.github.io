@@ -1,0 +1,62 @@
+.lead { color: var(--muted); margin: -8px 0 24px; }
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  perspective: 900px;
+}
+
+.repo {
+  position: relative;
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+a.repo { transition: transform .15s ease-out, border-color .25s; }
+/* luce che segue il mouse: --mx/--my li imposta projects.js */
+a.repo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--azure) 16%, transparent), transparent 60%);
+}
+a.repo:hover { border-color: color-mix(in srgb, var(--azure) 50%, transparent); text-decoration: none; }
+a.repo:hover::after { opacity: 1; }
+
+.repo-top { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); }
+.repo h2, .repo h1 { font: 700 19px var(--mono); color: var(--azure); margin: 12px 0 8px; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.repo-head h1 { font-size: clamp(24px, 4vw, 32px); }
+.repo p { font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+.repo-lang { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.repo-lang i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--lc); margin-right: 6px; vertical-align: -1px; }
+.stars span:empty { display: none; }
+.stars:has(span:empty) { visibility: hidden; }
+
+.back-link { display: inline-block; font: 13px var(--mono); text-decoration: none; margin-bottom: 16px; }
+.repo-head { margin-bottom: 18px; }
+
+.term-clone { display: flex; align-items: center; gap: 12px; padding-right: 14px; }
+.term-clone pre { flex: 1; }
+.term-clone button {
+  font: 700 12px var(--mono);
+  background: #58a6ff;
+  color: #0d1117;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.term-clone button:hover { filter: brightness(1.1); }
+
+.readme { margin-top: 28px; max-width: 740px; }
