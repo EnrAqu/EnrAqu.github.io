@@ -80,7 +80,8 @@ bundle exec htmlproofer _site --disable-external \
   --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
 ```
 
-- Il deploy è automatico: un push su `main` lancia `.github/workflows/pages-deploy.yml` (build, test, htmlproofer, GitHub Pages).
+- `.github/workflows/pages-deploy.yml`: ogni push su un branch lancia build + test; su `main` pubblica anche il sito e controlla che online ci sia proprio quel commit (`/version.txt`).
+- In Settings > Pages la sorgente deve restare **GitHub Actions**. Con "Deploy from a branch" GitHub pubblica anche i file grezzi della repo, e vince chi finisce per ultimo (successo il 2026-12-18: sito rotto).
 - Prima di un commit, esegui sempre build + test + htmlproofer. `test/site_test.rb` controlla anche che nessun vecchio URL sparisca (`test/fixtures/urls-before.txt`).
 - Commit e push solo su richiesta esplicita.
 

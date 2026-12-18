@@ -1,76 +1,95 @@
 name: "Build and Deploy"
+
+# Su ogni branch: build + test. Solo da main: anche deploy e verifica del sito online.
+# La sorgente di Pages (Settings > Pages) deve restare "GitHub Actions": con
+# "Deploy from a branch" parte un secondo deploy che pubblica i file grezzi della repo.
 on:
   push:
-    branches:
-      - main
-      - master
     paths-ignore:
       - .gitignore
       - README.md
       - LICENSE
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# Allow one concurrent deployment
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-          # submodules: true
-          # If using the 'assets' git submodule from Chirpy Starter, uncomment above
-          # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
-
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
+          fetch-depth: 0 # serve a _plugins/posts-lastmod-hook.rb
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.3
+          ruby-version: "3.3"
           bundler-cache: true
 
       - name: Build site
-        run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll b
         env:
-          JEKYLL_ENV: "production"
+          JEKYLL_ENV: production
 
       - name: Site tests (URL, layout)
         run: bundle exec ruby -Itest test/site_test.rb
 
-      - name: Test site
+      - name: HTML check
         run: |
           bundle exec htmlproofer _site \
-            \-\-disable-external \
-            \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      # letto dal job di deploy per sapere quale commit è online
+      - name: Stamp version
+        run: echo "$GITHUB_SHA" > _site/version.txt
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: "_site${{ steps.pages.outputs.base_path }}"
+          path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    # un deploy alla volta, mai interrotto a metà
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+      - name: Check live site
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for i in $(seq 1 12); do
+            live=$(curl -fsS "${URL}version.txt?t=$(date +%s)" || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              curl -fsS "${URL}?t=$(date +%s)" | grep 'class="site-header"' > /dev/null
+              echo "Online: $live"
+              exit 0
+            fi
+            echo "Tentativo $i: online c'è '${live:-niente}', aspetto $GITHUB_SHA"
+            sleep 10
+          done
+          echo "::error::Il sito online non è quello di questo commit. Controlla Settings > Pages: la sorgente deve essere 'GitHub Actions'."
+          exit 1
