@@ -234,6 +234,48 @@ class SiteTest < Minitest::Test
     assert_includes page("/").at(".hero h1").text, "Azure dal campo"
   end
 
+  # --- Task 5 ---------------------------------------------------------------
+
+  def category_counts
+    posts_front_matter.flat_map { |p| Array(p["categories"]) }.tally
+  end
+
+  def test_categories_page_has_one_tile_per_category
+    tiles = page("/categories/").css("a.cat-tile")
+    assert_equal category_counts.size, tiles.size
+    counts = tiles.map { |t| t.at(".cat-count").text[/\d+/].to_i }
+    assert_equal counts.sort.reverse, counts, "tessere non ordinate per numero di post"
+    azure = tiles.find { |t| t["href"] == "/categories/azure/" }
+    assert_includes azure.at("h2").text, "tutto Azure"
+  end
+
+  def test_category_tile_matches_category_header
+    page("/categories/").css("a.cat-tile").each do |tile|
+      head = page(tile["href"]).at("header.cat-head")
+      refute_nil head, "intestazione mancante in #{tile['href']}"
+      assert_equal vt_name(head), vt_name(tile)
+      assert_equal vt_name(head.at("h1")), vt_name(tile.at("h2"))
+    end
+  end
+
+  def test_category_page_lists_its_posts
+    assert_equal 2, page("/categories/monitoring/").css("a.tile").size
+  end
+
+  def test_tags_and_archives_render
+    tag_counts = posts_front_matter.flat_map { |p| Array(p["tags"]) }.tally
+    chips = page("/tags/").css("a.tag-chip")
+    assert_equal tag_counts.size, chips.size
+    bicep = chips.find { |c| c["href"] == "/tags/bicep/" }
+    assert_includes bicep.text, tag_counts["bicep"].to_s
+    assert_equal tag_counts["bicep"], page("/tags/bicep/").css("a.tile").size
+
+    archives = page("/archives/")
+    assert_equal posts_front_matter.size, archives.css("a.archive-entry").size
+    years = posts_front_matter.map { |p| p["date"].to_s[0, 4] }.uniq.sort.reverse
+    assert_equal years, archives.css("h2.archive-year").map { |h| h.text[/\d{4}/] }
+  end
+
   def test_toc_present
     doc = page(BOLLETTA)
     refute_nil doc.at("nav.toc")

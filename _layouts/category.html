@@ -1,6 +1,21 @@
 ---
 layout: default
 ---
-<!-- provvisorio: sostituito nel task 5 -->
-<h1>{{ page.title }}</h1>
-<ul>{% for p in page.posts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{%- assign cname = page.title -%}
+{%- assign cd = site.data.categories[cname] -%}
+{%- assign cslug = cname | slugify -%}
+{%- if cname == "Azure" -%}{%- assign clabel = "tutto Azure" -%}{%- else -%}{%- assign clabel = cname -%}{%- endif -%}
+<header class="cat-head" style="--c:{{ cd.color | default: 'var(--muted)' }}; view-transition-name: cat-{{ cslug }}">
+  <a class="back" href="{{ '/categories/' | relative_url }}">← cd ..</a>
+  <span class="cat-icon" aria-hidden="true">{{ cd.emoji | default: "📝" }}</span>
+  <h1 style="view-transition-name: cat-title-{{ cslug }}">{{ clabel }}</h1>
+  {%- if cd.desc %}<p>{{ cd.desc }}</p>{% endif %}
+  <span class="cat-count">{{ page.posts.size }} post</span>
+</header>
+
+<div class="tiles">
+  {%- for p in page.posts %}
+  {%- assign delay = forloop.index0 | times: 0.06 | plus: 0.25 %}
+  {% include post-tile.html post=p delay=delay %}
+  {%- endfor %}
+</div>

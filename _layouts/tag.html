@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
-<!-- provvisorio: sostituito nel task 5 -->
-<h1>{{ page.title }}</h1>
-<ul>{% for p in page.posts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git log --grep <span class="dim">"#{{ page.title | slugify }}"</span></div>
+<h1 class="page-title rise" style="--d:.05s">#{{ page.title | slugify }} <span class="dim">({{ page.posts.size }})</span></h1>
+<p class="rise" style="--d:.1s"><a href="{{ '/tags/' | relative_url }}">← tutti i tag</a></p>
+
+<div class="tiles">
+  {%- for p in page.posts %}
+  {%- assign delay = forloop.index0 | times: 0.06 | plus: 0.15 %}
+  {% include post-tile.html post=p delay=delay %}
+  {%- endfor %}
+</div>

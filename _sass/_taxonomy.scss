@@ -1,0 +1,104 @@
+/* ---------- tessere di categoria ---------- */
+.cat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.cat-tile, .cat-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--fg);
+  text-decoration: none;
+}
+.cat-tile {
+  padding: 20px;
+  min-height: 170px;
+  overflow: hidden;
+  transition: transform .35s var(--spring), border-color .25s, box-shadow .25s;
+}
+/* alone del colore della categoria nell'angolo */
+.cat-tile::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: .12;
+  filter: blur(10px);
+  transition: opacity .3s, transform .5s var(--spring);
+}
+.cat-tile:hover, .cat-tile:focus-visible {
+  transform: translateY(-4px) rotate(-.6deg);
+  border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--c), 0 14px 32px -12px var(--c);
+  text-decoration: none;
+}
+.cat-tile:hover::after { opacity: .3; transform: scale(1.4); }
+.cat-icon { font-size: 34px; line-height: 1; width: fit-content; transition: transform .5s var(--spring); }
+.cat-tile:hover .cat-icon { transform: rotate(-12deg) scale(1.2); }
+.cat-tile h2 { font: 700 19px var(--mono); margin: 14px 0 6px; width: fit-content; }
+.cat-tile p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; flex: 1; line-height: 1.5; }
+.cat-count { font: 12px var(--mono); color: var(--c); }
+
+.cat-head {
+  padding: clamp(20px, 4vw, 32px);
+  border-top: 3px solid var(--c);
+  margin-bottom: 28px;
+}
+.cat-head .back { font: 13px var(--mono); text-decoration: none; margin-bottom: 14px; width: fit-content; }
+.cat-head .cat-icon { font-size: 44px; }
+.cat-head h1 { font: 700 clamp(26px, 4.4vw, 36px) var(--mono); margin: 12px 0 6px; width: fit-content; }
+.cat-head p { color: var(--muted); margin: 0 0 10px; }
+
+/* ---------- tag ---------- */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag-chip {
+  font: 13px var(--mono);
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 6px 12px;
+  transition: border-color .2s, transform .3s var(--spring);
+}
+.tag-chip span { color: var(--muted); margin-left: 4px; }
+.tag-chip:hover { border-color: var(--azure); transform: translateY(-2px); text-decoration: none; }
+
+/* ---------- archivi, stile git log ---------- */
+.archive { margin-bottom: 32px; }
+.archive-year { font: 700 18px var(--mono); margin: 0 0 12px; }
+.archive-list { list-style: none; margin: 0; padding: 0 0 0 8px; border-left: 2px solid var(--line); }
+.archive-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 9px 12px 9px 20px;
+  color: var(--fg);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background .2s;
+}
+.archive-entry::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--c);
+  background: var(--bg);
+}
+.archive-entry:hover { background: var(--panel); text-decoration: none; }
+.archive-entry time { font: 12.5px var(--mono); color: var(--muted); padding-top: 2px; }
+@media (max-width: 560px) { .archive-entry { grid-template-columns: 1fr; gap: 2px; } }
+.archive-icon { margin-right: .5em; }

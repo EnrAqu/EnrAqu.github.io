@@ -1,6 +1,20 @@
 ---
 layout: default
 ---
-<!-- provvisorio: sostituito nei task 3-5 -->
-<h1>{{ page.title | default: site.title }}</h1>
-<ul>{% for p in site.posts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{%- assign entries = "" | split: "" -%}
+{%- for t in site.tags -%}
+  {%- assign padded = t[1].size | prepend: "000" | slice: -3, 3 -%}
+  {%- assign key = padded | append: "|" | append: t[0] -%}
+  {%- assign entries = entries | push: key -%}
+{%- endfor -%}
+{%- assign entries = entries | sort | reverse -%}
+
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git tag --list <span class="dim">--sort=-count</span></div>
+<h1 class="page-title rise" style="--d:.05s">Tag</h1>
+
+<div class="tag-cloud rise" style="--d:.12s">
+  {%- for e in entries %}
+  {%- assign parts = e | split: "|" %}
+  <a class="tag-chip" href="{{ parts[1] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ parts[1] | slugify }} <span>{{ parts[0] | plus: 0 }}</span></a>
+  {%- endfor %}
+</div>

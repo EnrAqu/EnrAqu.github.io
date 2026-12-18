@@ -1,6 +1,24 @@
 ---
 layout: default
 ---
-<!-- provvisorio: sostituito nei task 3-5 -->
-<h1>{{ page.title | default: site.title }}</h1>
-<ul>{% for p in site.posts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{%- comment -%} ordina per numero di post: chiavi "NNN|nome", poi sort + reverse {%- endcomment -%}
+{%- assign entries = "" | split: "" -%}
+{%- for c in site.categories -%}
+  {%- assign padded = c[1].size | prepend: "000" | slice: -3, 3 -%}
+  {%- assign key = padded | append: "|" | append: c[0] -%}
+  {%- assign entries = entries | push: key -%}
+{%- endfor -%}
+{%- assign entries = entries | sort | reverse -%}
+
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> ls categorie/ <span class="dim">--sort=size</span></div>
+<h1 class="page-title rise" style="--d:.05s">Categorie</h1>
+
+<div class="cat-tiles">
+  {%- for e in entries %}
+  {%- assign parts = e | split: "|" %}
+  {%- assign n = parts[0] | plus: 0 %}
+  {%- assign cname = parts[1] %}
+  {%- assign delay = forloop.index0 | times: 0.05 | plus: 0.1 %}
+  {% include category-tile.html name=cname count=n delay=delay %}
+  {%- endfor %}
+</div>

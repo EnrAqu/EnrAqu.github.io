@@ -1,6 +1,23 @@
 ---
 layout: default
 ---
-<!-- provvisorio: sostituito nei task 3-5 -->
-<h1>{{ page.title | default: site.title }}</h1>
-<ul>{% for p in site.posts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git log --oneline <span class="dim">--all</span></div>
+<h1 class="page-title rise" style="--d:.05s">Archivi</h1>
+
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in years %}
+<section class="archive rise" style="--d:{{ forloop.index0 | times: 0.08 | plus: 0.1 }}s">
+  <h2 class="archive-year"><span class="dim">##</span> {{ y.name }} <span class="dim">({{ y.items.size }})</span></h2>
+  <ol class="archive-list">
+    {%- for p in y.items %}
+    {%- include post-style.html post=p %}
+    <li>
+      <a class="archive-entry" href="{{ p.url | relative_url }}" style="--c:{{ post_color }}">
+        <time datetime="{{ p.date | date_to_xmlschema }}">{% include date-it.html date=p.date %}</time>
+        <span class="archive-title"><span class="archive-icon" aria-hidden="true">{{ post_emoji }}</span>{{ p.title }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
