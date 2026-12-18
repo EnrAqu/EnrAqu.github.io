@@ -1,0 +1,28 @@
+/* Tutto il movimento vive qui, e solo se l'utente non ha chiesto di ridurlo.
+   Senza questo blocco (o senza JS) ogni elemento è già visibile nella sua posizione finale. */
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes grid-scroll { to { background-position: 28px 28px; } }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* transizioni tra pagine (View Transitions API cross-document) */
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(*) {
+    animation-duration: .55s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(root) { animation: vt-out .22s ease both; }
+  ::view-transition-new(root) { animation: vt-in .35s var(--ease) .08s both; }
+
+  /* cambio tema: la rivelazione circolare la anima theme.js */
+  html.theme-vt::view-transition-old(root),
+  html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+  body { animation: grid-scroll 20s linear infinite; }
+
+  /* ingresso dal basso; il ritardo arriva da style="--d:.2s" */
+  .rise { animation: rise .7s var(--ease) both; animation-delay: var(--d, 0s); }
+}

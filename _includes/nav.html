@@ -1,0 +1,16 @@
+{%- assign url = page.url -%}
+{%- assign first = url | split: '/' | slice: 1, 1 | first -%}
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}">enrico<span>@azure</span></a>
+  <nav class="site-nav" aria-label="Principale">
+    <a href="{{ '/' | relative_url }}"{% if url == '/' or first contains 'page' or first == 'posts' %} aria-current="page"{% endif %}>~/home</a>
+    <a href="{{ '/categories/' | relative_url }}"{% if first == 'categories' %} aria-current="page"{% endif %}>~/categorie</a>
+    <a href="{{ '/about/' | relative_url }}"{% if first == 'about' %} aria-current="page"{% endif %}>git whoami</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if first == 'projects' %} aria-current="page"{% endif %}>git clone</a>
+  </nav>
+  <div class="site-tools">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambia tema">
+      <span class="to-light">theme --light</span><span class="to-dark">theme --dark</span>
+    </button>
+  </div>
+</header>

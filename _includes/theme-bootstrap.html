@@ -1,0 +1,11 @@
+<script>
+  /* Applica il tema prima del primo paint: niente lampo del tema sbagliato. */
+  (function () {
+    var t;
+    try { t = localStorage.getItem('theme'); } catch (e) { /* storage non disponibile */ }
+    if (t !== 'dark' && t !== 'light') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>

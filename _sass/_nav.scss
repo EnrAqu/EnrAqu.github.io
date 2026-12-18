@@ -1,0 +1,73 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px max(24px, calc((100% - var(--width)) / 2));
+  background: var(--header-bg);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+  view-transition-name: site-header;
+}
+
+.brand {
+  color: var(--strong);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand span { color: var(--green); }
+
+.site-nav { display: flex; gap: 4px; flex: 1; }
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.site-nav a:hover { color: var(--strong); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.site-nav a[aria-current="page"] {
+  color: var(--strong);
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+.site-tools { display: flex; gap: 8px; align-items: center; }
+.site-tools button {
+  font: 12px var(--mono);
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.site-tools button:hover { color: var(--strong); border-color: var(--azure); }
+
+/* il pulsante mostra il tema verso cui si passa, senza bisogno di JS */
+:root[data-theme="dark"] .theme-toggle .to-dark,
+:root[data-theme="light"] .theme-toggle .to-light { display: none; }
+
+@media (max-width: 720px) {
+  .site-header { flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
+  .site-tools { margin-left: auto; }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  main, .site-footer { width: calc(100% - 32px); }
+}

@@ -94,7 +94,7 @@ Mie scelte, che Enrico può correggere:
 - **Tema chiaro e scuro** (deciso con Enrico). Lo scuro è il "terminale" dei mockup. Il chiaro è la "carta da progetto": fondo carta (`#f6f8fa`), griglia azzurra più visibile, tessere bianche e accenti scuriti quanto basta per un contrasto leggibile (almeno WCAG AA sul testo). All'inizio il sito segue `prefers-color-scheme`; l'interruttore in alto (in monospace, es. `theme --dark`) salva la scelta in `localStorage`. Il tema va applicato prima del primo paint, con uno script inline nell'`<head>`, per evitare il lampo del tema sbagliato. Il cambio di tema usa anch'esso una view transition (rivelazione circolare dal pulsante), spenta con `prefers-reduced-motion`. I blocchi "terminale" (About, `git clone`) restano scuri in entrambi i temi, perché sono finestre di terminale. Colori di Mermaid e del codice seguono il tema.
 - Il vecchio `_includes/footer.html` e gli override in `assets/css/jekyll-theme-chirpy.scss` spariscono con Chirpy. Le note in CLAUDE.md su quegli override vanno aggiornate.
 - **Footer**: link a GitHub e mail, come oggi nella sidebar (da `social` in `_config.yml`), più i link a Tag, Archivi e feed.
-- **Paginazione**: 12 tessere per pagina in home (divisibile per 2 e 3 colonne). Oggi i post sono 13, quindi la seconda pagina c'è ma è corta.
+- **Paginazione**: 9 tessere per pagina in home (3 righe piene a 3 colonne). Con i 12 post di oggi la seconda pagina `/page2/` continua a esistere.
 - **Via la PWA** di Chirpy (service worker, installabile): non serve a un blog personale e complica la cache durante il rifacimento.
 - I numeri di riga nei blocchi di codice restano attivi, come oggi.
 - `docs/` va aggiunto a `exclude` in `_config.yml`, così questo documento non finisce nel sito.

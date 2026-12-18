@@ -59,7 +59,7 @@
 
 **Files:**
 - Modify: `Gemfile`: togli `jekyll-theme-chirpy`; aggiungi `jekyll ~> 4.3`, `jekyll-seo-tag`, `jekyll-feed`, `jekyll-sitemap`, `jekyll-archives`, `jekyll-paginate`.
-- Modify: `_config.yml`: togli `theme:` e le chiavi solo di Chirpy (`pwa`, `cdn`, `assets`, `pageviews`, `theme_mode`, `compress_html`, `toc`, `analytics`); aggiungi `plugins:` con i cinque plugin; `paginate: 12`, `paginate_path: /page:num/`; `jekyll-archives` con `enabled: [categories, tags]`, `layouts: {category: category, tag: tag}`, `permalinks: {category: /categories/:name/, tag: /tags/:name/}`; in `exclude` aggiungi `docs`, `.superpowers`, `test`. Tieni `kramdown`, `defaults` (layout `post` per i post, `page` per i tab), `comments.giscus`, `social`, `github`.
+- Modify: `_config.yml`: togli `theme:` e le chiavi solo di Chirpy (`pwa`, `cdn`, `assets`, `pageviews`, `theme_mode`, `compress_html`, `toc`, `analytics`); aggiungi `plugins:` con i cinque plugin; `paginate: 9`, `paginate_path: /page:num/`; `jekyll-archives` con `enabled: [categories, tags]`, `layouts: {category: category, tag: tag}`, `permalinks: {category: /categories/:name/, tag: /tags/:name/}`; in `exclude` aggiungi `docs`, `.superpowers`, `test`. Tieni `kramdown`, `defaults` (layout `post` per i post, `page` per i tab), `comments.giscus`, `social`, `github`.
 - Delete: `assets/css/jekyll-theme-chirpy.scss`, `_includes/footer.html` (verrà riscritto), submodule `assets/lib` (`git submodule deinit -f assets/lib && git rm -f assets/lib`, e voce in `.gitmodules`).
 - Create: `_layouts/default.html`, `_layouts/page.html`, `_includes/head.html`, `_includes/nav.html`, `_includes/footer.html`, `_includes/theme-bootstrap.html`
 - Create: `assets/css/main.scss` (solo front matter vuoto + `@import`), `_sass/_tokens.scss`, `_sass/_base.scss`, `_sass/_nav.scss`, `_sass/_motion.scss`
@@ -143,7 +143,7 @@
 - Produces: `{% include post-tile.html post=p index=i %}`, un `<a class="tile rise">` che porta i nomi di transizione `post-<slug>`, `post-title-<slug>`, `post-icon-<slug>`. Riusato in Task 5 per le pagine di categoria e tag.
 
 - [ ] **Step 1: Scrivi i test che falliscono:**
-  - `test_home_has_twelve_tiles_and_page2`: `/` ha 12 `a.tile`; `/page2/` ha `site.posts.size - 12` tessere; `/` ha un link a `/page2/`.
+  - `test_home_has_nine_tiles_and_page2`: `/` ha 9 `a.tile`; `/page2/` ha `site.posts.size - 9` tessere; `/` ha un link a `/page2/`.
   - `test_tile_names_match_post_header`: per ogni tessera di `/`, il `view-transition-name` del suo `style` è uguale a quello di `header.post-head` della pagina a cui punta l'`href`.
   - `test_view_transition_names_are_unique_per_page`: per ogni pagina di `all_html_pages`, i valori di `view-transition-name` negli attributi `style` sono tutti diversi.
   - `test_hero_typing_text_present_without_js`: l'`h1` dell'hero contiene il testo completo (la digitazione è solo CSS, `steps()` sulla larghezza in `ch`).
