@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 # Test sull'output di Jekyll: esegui prima `JEKYLL_ENV=production bundle exec jekyll b`.
+# non dipendere dal locale del terminale (senza LANG, Ruby leggerebbe US-ASCII)
+Encoding.default_external = Encoding::UTF_8
+
 require "minitest/autorun"
 require "nokogiri"
 require "json"

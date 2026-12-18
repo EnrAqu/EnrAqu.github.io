@@ -19,7 +19,7 @@ Blog personale di Enrico Aquilano: https://EnrAqu.github.io
   4. `## La soluzione`
   5. `## Gli effetti`, a punti con ✅ (benefici) e ⚠️ (trade-off, cose da sapere);
   6. `## TL;DR`, come callout `{: .prompt-tip }`.
-- Usa le **feature di Chirpy** per spezzare il testo:
+- Usa le **feature del tema** per spezzare il testo:
   - callout `{: .prompt-tip }`, `{: .prompt-warning }`, `{: .prompt-info }`, `{: .prompt-danger }` sotto un blockquote;
   - diagrammi **Mermaid** (`mermaid: true` nel front matter) per catene causali e flussi;
   - tabelle per metriche e confronti;
@@ -51,14 +51,21 @@ mermaid: true   # solo se il post ha diagrammi
 
 ## Sito: tecnologia e personalizzazioni
 
-- Jekyll + tema **Chirpy 7.4** (gem `jekyll-theme-chirpy`). Gli asset statici vengono dal submodule `assets/lib`.
+- Jekyll 4 con un **tema custom** ("terminale + blueprint"), senza gem di tema. Spec e piano in `docs/superpowers/`.
 - `lang: it-IT`, `timezone: Europe/Rome`. Tagline e description sono in italiano in `_config.yml`.
-- **Override del tema** (se aggiorni Chirpy, controlla che siano ancora allineati):
-  - `_includes/footer.html`: copia del footer originale, senza la riga "Servizio offerto da Jekyll con tema Chirpy";
-  - `assets/css/jekyll-theme-chirpy.scss`: stili custom. Contiene `#sidebar .profile-wrapper { flex-shrink: 0; }` e `#sidebar .site-subtitle { height: auto; }`. Senza queste regole la tagline lunga si sovrappone al menu: le versioni recenti di Chirpy danno alla tagline un'altezza fissa di `3rem`.
-- **Attenzione alle versioni:** `Gemfile.lock` è in `.gitignore`, quindi la CI installa l'ultima Chirpy compatibile con `~> 7.4`, che può essere più recente di quella locale. Se qualcosa si vede bene in locale ma non online, confronta il CSS pubblicato (`/assets/css/jekyll-theme-chirpy.css`) con quello di `_site`, oppure lancia `bundle update` in locale.
+- **Struttura:**
+  - `_layouts/`: `home`, `post`, `categories`/`category`, `tags`/`tag`, `archives`, `whoami` (About), `projects`/`project`;
+  - `_includes/`: pezzi riusabili (`post-tile`, `category-tile`, `repo-card`, `nav`, `search`, `toc`, `giscus`, `mermaid`…);
+  - `_sass/`: un partial per area, tutti importati da `assets/css/main.scss`. Colori e font stanno in `_tokens.scss`, per tema chiaro e scuro;
+  - `assets/js/`: script piccoli e indipendenti, senza build.
+- **Categorie:** colore, emoji e descrizione stanno in `_data/categories.yml`. Quando nasce una categoria nuova, aggiungila lì, altrimenti usa grigio e 📝. Il colore del post viene dall'**ultima** categoria.
+- **Transizioni:** View Transitions tra pagine. La tessera e l'intestazione della pagina di arrivo devono avere lo stesso `view-transition-name`, unico in ogni pagina: un duplicato annulla tutta la transizione.
+- **Animazioni** sempre dentro `@media (prefers-reduced-motion: no-preference)`. Senza JS ogni pagina deve restare leggibile.
+- **Ricerca:** `search.json` + `assets/js/search.js` (`⌘K`, `Ctrl+K`, `/`).
+- `Gemfile.lock` è versionato: CI e locale usano le stesse versioni.
+- `jekyll s` non rilegge `_config.yml`: dopo averlo modificato, riavvialo.
 - Commenti: **Giscus** sulle Discussions della repo, categoria *Announcements*, mapping `pathname`, lingua `it`.
-- Tab: About (`_tabs/about.md`), Progetti (`_tabs/projects.md`, scritta a mano dai repo pubblici di GitHub), più quelle standard.
+- Pagine in `_tabs/`: About (`about.md`, "git whoami": il JSON del terminale è nel front matter), Progetti (`projects.md`, "git clone"), categorie, tag e archivi. Ogni progetto è un file in `_projects/`, scritto a mano dai repo pubblici di GitHub.
 - `Z-Command.MD` contiene appunti locali ed è escluso dalla build.
 - `memory/` contiene file di memoria sui progetti personali (logica, decisioni, stato), uno per progetto. È esclusa dalla build ma è nella repo pubblica, quindi vale l'anonimizzazione. Indice:
   - `memory/second-brain-template.md`: template pubblico di second brain mantenuto da un LLM (pattern di Karpathy, skill di Claude Code).
@@ -68,12 +75,13 @@ mermaid: true   # solo se il post ha diagrammi
 ```bash
 bundle exec jekyll s                     # anteprima locale
 JEKYLL_ENV=production bundle exec jekyll b
+bundle exec ruby -Itest test/site_test.rb
 bundle exec htmlproofer _site --disable-external \
   --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
 ```
 
-- Il deploy è automatico: un push su `main` lancia `.github/workflows/pages-deploy.yml` (build, htmlproofer, GitHub Pages).
-- Prima di un commit, esegui sempre build + htmlproofer.
+- Il deploy è automatico: un push su `main` lancia `.github/workflows/pages-deploy.yml` (build, test, htmlproofer, GitHub Pages).
+- Prima di un commit, esegui sempre build + test + htmlproofer. `test/site_test.rb` controlla anche che nessun vecchio URL sparisca (`test/fixtures/urls-before.txt`).
 - Commit e push solo su richiesta esplicita.
 
 ## Idee per i prossimi post
@@ -94,7 +102,9 @@ Per trovarne altri: le sessioni di Claude Code sono in `~/.claude/projects/` (fi
 - Avatar: oggi è l'identicon di GitHub (`https://github.com/EnrAqu.png`). Va caricata una foto su GitHub, oppure messa in `assets/img/`.
 - Analytics: GoatCounter non è configurato (serve l'ID).
 - Immagini di anteprima per i post (`image:` nel front matter).
-- `_tabs/about.md`: bozza da rivedere. `_tabs/projects.md`: manca la descrizione di *Utilities*.
+- `_projects/utilities.md`: manca una descrizione vera di *Utilities*.
+- Pagina Progetti: heatmap dei contributi GitHub.
+- Categorie `XMas` e `Hello World`: accorparle o dar loro colore ed emoji.
 
 ## Registro dei post
 
