@@ -1,0 +1,46 @@
+/* Finestra "terminale": scura in entrambi i temi. Riusata da git whoami e git clone. */
+.term {
+  background: #010409;
+  border: 1px solid #30363d;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #c9d1d9;
+  box-shadow: 0 20px 50px -30px rgb(0 0 0 / 70%);
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #30363d;
+  font: 12px var(--mono);
+  color: #8b949e;
+}
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.term-bar i:nth-child(2) { background: #febc2e; }
+.term-bar i:nth-child(3) { background: #28c840; }
+.term-bar span { margin-left: 8px; }
+.term-body {
+  margin: 0;
+  padding: 18px;
+  font: 13.5px/1.75 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* evidenziazione applicata da whoami.js / projects.js */
+.term .t-p { color: #7ee787; }
+.term .t-k { color: #79c0ff; }
+.term .t-s { color: #ffd166; }
+.term .t-c { color: #8b949e; }
+.term-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: #58a6ff;
+  vertical-align: -3px;
+  margin-left: 2px;
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .term-cursor { animation: term-blink 1s step-end infinite; }
+}

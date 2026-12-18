@@ -1,0 +1,12 @@
+<section class="gitlog rise" style="--d:.35s">
+  <h2><span class="dim">$</span> git log --oneline blog</h2>
+  <ol>
+    {%- for p in site.posts %}
+    {%- include post-style.html post=p %}
+    <li class="commit" style="--c:{{ post_color }}">
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      <span><code>{% include date-it.html date=p.date %}</code> · {% if forloop.last %}initial commit{% else %}{{ post_cat | downcase }}{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>

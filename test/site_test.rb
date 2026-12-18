@@ -276,6 +276,34 @@ class SiteTest < Minitest::Test
     assert_equal years, archives.css("h2.archive-year").map { |h| h.text[/\d{4}/] }
   end
 
+  # --- Task 6 ---------------------------------------------------------------
+
+  def test_whoami_terminal_text_present_without_js
+    pre = page("/about/").at(".term pre").text
+    assert_includes pre, '"mestiere": "Solution Architect & Senior .NET / Azure Engineer"'
+    assert_includes pre, '"carburante": "☕"'
+  end
+
+  def test_whoami_counters_computed
+    values = page("/about/").css("[data-count]").map { |e| e["data-count"].to_i }
+    dal_campo = posts_front_matter.count { |p| Array(p["tags"]).include?("azure-dal-campo") }
+    assert_equal [posts_front_matter.size, category_counts.size, dal_campo], values
+    # senza JS il numero vero è già scritto
+    assert_equal values, page("/about/").css("[data-count]").map { |e| e.text.to_i }
+  end
+
+  def test_whoami_gitlog_lists_all_posts
+    commits = page("/about/").css(".commit")
+    assert_equal posts_front_matter.size, commits.size
+    assert_includes commits.last.text, "initial commit"
+  end
+
+  def test_whoami_no_private_or_client_data
+    text = page("/about/").at("main").text
+    %w[@].each { |w| refute_includes text, w }
+    refute_match(/[\w.+-]+@[\w-]+\.\w+/, text, "email nel contenuto della pagina")
+  end
+
   def test_toc_present
     doc = page(BOLLETTA)
     refute_nil doc.at("nav.toc")

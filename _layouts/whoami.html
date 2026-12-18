@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git whoami</div>
+<h1 class="page-title rise" style="--d:.05s">Ciao, sono Enrico <span class="wave" aria-hidden="true">👋</span></h1>
+
+<div class="whoami">
+  <div class="term rise" style="--d:.1s">
+    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>enrico.json</span></div>
+    <pre class="term-body" data-retype>{{ page.terminal | strip | xml_escape }}</pre>
+  </div>
+
+  <div class="whoami-side">
+    <div class="stats">
+      <div class="stat rise" style="--d:.15s"><b data-count="{{ site.posts.size }}">{{ site.posts.size }}</b><span>post</span></div>
+      <div class="stat rise" style="--d:.2s"><b data-count="{{ site.categories.size }}">{{ site.categories.size }}</b><span>categorie</span></div>
+      <div class="stat rise" style="--d:.25s"><b data-count="{{ site.tags['azure-dal-campo'].size }}">{{ site.tags['azure-dal-campo'].size }}</b><span>dal campo</span></div>
+    </div>
+
+    <div class="whoami-text prose rise" style="--d:.3s">
+      {{ content }}
+    </div>
+
+    {% include blog-gitlog.html %}
+  </div>
+</div>
+<script src="{{ '/assets/js/whoami.js' | relative_url }}" defer></script>

@@ -1,21 +1,29 @@
 ---
-# the default layout is 'page'
-icon: fas fa-info-circle
+layout: whoami
+title: git whoami
 order: 4
+# Testo della finestra terminale: whoami.js lo "ridigita" con l'evidenziazione.
+# Senza JS si vede così com'è.
+terminal: |
+  $ cat enrico.json
+  {
+    "nome": "Enrico Aquilano",
+    "mestiere": "Solution Architect & Senior .NET / Azure Engineer",
+    "dove": "Roma",
+    "cosa_faccio": "integrazioni enterprise: far parlare SAP, AS400, PIM, MES, WMS e corrieri",
+    "stack": ["Logic Apps", "API Management", "Service Bus", "Functions", ".NET", "Bicep"],
+    "certificazioni": ["AZ-400", "AZ-104", "AI-102", "GitHub Foundations"],
+    "prima_del_cloud": "matematica (MSc Erasmus Mundus: L'Aquila → Amburgo → Barcellona)",
+    "lingue": ["it", "en", "es"],
+    "speaker": ["DotNetCode Italia", "#SharpCoding Conf"],
+    "carburante": "☕"
+  }
+
+  # i problemi più interessanti stanno tra un sistema e l'altro,
+  # dove non sono di nessun team. qui li annoto.
+  $
 ---
 
-<!-- TODO: bozza da rivedere -->
+Faccio il Solution Architect: passo le giornate a far dialogare sistemi che non si sono mai parlati, per clienti di moda, lusso, banche, manifattura e retail. I problemi più interessanti stanno lì in mezzo, dove non appartengono a nessun team.
 
-Ciao, sono Enrico! Questo blog è il mio angolo personale per sviluppatori: un posto dove raccolgo appunti, problemi incontrati sul campo e soluzioni che mi piacerebbe aver trovato prima.
-
-## Di cosa parlo
-
-- **Azure**: servizi cloud, deploy e quelle piccole sorprese che emergono solo in produzione.
-- **DevOps**: pipeline, infrastruttura come codice e automazione.
-- **.NET**: sviluppo, strumenti e buone pratiche.
-
-## Perché scrivo
-
-Scrivo soprattutto per non dimenticare quello che imparo e, se può servire a qualcun altro, tanto meglio. I post sono in italiano e cerco di tenerli pratici, con un pizzico di leggerezza.
-
-Se vuoi contattarmi, trovi i link nella barra laterale. Buona lettura!
+Questo blog è dove li annoto: incidenti veri, come li ho analizzati e come li ho risolti. Prima del cloud c'era la matematica, e si vede quando c'è da fare i conti alla bolletta. ☕
