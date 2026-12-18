@@ -9,6 +9,7 @@
 }
 .post-icon { display: inline-block; font-size: 44px; line-height: 1; }
 .post-head h1 {
+  overflow-wrap: anywhere;
   font: 700 clamp(26px, 4.4vw, 38px)/1.15 var(--sans);
   letter-spacing: -.5px;
   margin: 14px 0 12px;
@@ -77,7 +78,7 @@
 
 /* ---------- ingresso a cascata dei primi blocchi del testo ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .post-body > :nth-child(-n + 7) { animation: rise .6s var(--ease) both; }
+  .post-body > :nth-child(-n + 7) { animation: rise .6s var(--ease) backwards; }
   .post-body > :nth-child(2) { animation-delay: .30s; }
   .post-body > :nth-child(3) { animation-delay: .38s; }
   .post-body > :nth-child(4) { animation-delay: .46s; }

@@ -1,0 +1,29 @@
+.hero { margin: 12px 0 36px; }
+.hero h1 {
+  font: 700 clamp(30px, 6vw, 46px)/1.1 var(--mono);
+  letter-spacing: -1.2px;
+  margin: 10px 0 10px;
+}
+/* larghezza in ch: il font è monospace, quindi la "digitazione" è solo CSS */
+.hero .typed {
+  display: inline-block;
+  width: 15ch;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.hero h1::after { content: "_"; color: var(--azure); }
+.tagline { color: var(--muted); font-size: 17px; margin: 0; max-width: 60ch; }
+.wave { display: inline-block; transform-origin: 70% 70%; margin-right: .2em; }
+
+@keyframes typing { from { width: 0; } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 20% { transform: rotate(16deg); } 40% { transform: rotate(-10deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .kicker { animation: rise .5s var(--ease) backwards; }
+  .hero .typed { animation: typing .9s steps(15) .15s both; }
+  .hero h1::after { animation: caret .9s step-end infinite; }
+  .hero .tagline { animation: rise .6s var(--ease) .35s backwards; }
+  .wave { animation: wave 2s ease-in-out 1.2s infinite; }
+}

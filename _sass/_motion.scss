@@ -24,5 +24,5 @@
   body { animation: grid-scroll 20s linear infinite; }
 
   /* ingresso dal basso; il ritardo arriva da style="--d:.2s" */
-  .rise { animation: rise .7s var(--ease) both; animation-delay: var(--d, 0s); }
+  .rise { animation: rise .7s var(--ease) backwards; animation-delay: var(--d, 0s); }
 }

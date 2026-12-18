@@ -201,6 +201,39 @@ class SiteTest < Minitest::Test
     assert_equal "it", s["data-lang"]
   end
 
+  # --- Task 4 ---------------------------------------------------------------
+
+  def vt_name(el)
+    el && el["style"].to_s[/view-transition-name:\s*([^;]+)/, 1]&.strip
+  end
+
+  def test_home_has_nine_tiles_and_page2
+    assert_equal 9, page("/").css("a.tile").size
+    assert_equal posts_front_matter.size - 9, page("/page2/").css("a.tile").size
+    assert page("/").css("a").any? { |a| a["href"] == "/page2/" }, "manca il link a /page2/"
+  end
+
+  def test_tile_names_match_post_header
+    (page("/").css("a.tile") + page("/page2/").css("a.tile")).each do |tile|
+      head = page(tile["href"]).at("header.post-head")
+      assert_equal vt_name(head), vt_name(tile), "nomi diversi per #{tile['href']}"
+      assert_equal vt_name(head.at("h1")), vt_name(tile.at("h2"))
+      assert_equal vt_name(head.at(".post-icon")), vt_name(tile.at(".post-icon"))
+    end
+  end
+
+  def test_view_transition_names_are_unique_per_page
+    all_html_pages.each do |path, doc|
+      names = doc.css("[style*='view-transition-name']").map { |el| vt_name(el) }
+      dupes = names.tally.select { |_, n| n > 1 }.keys
+      assert_empty dupes, "view-transition-name duplicati in #{path}"
+    end
+  end
+
+  def test_hero_typing_text_present_without_js
+    assert_includes page("/").at(".hero h1").text, "Azure dal campo"
+  end
+
   def test_toc_present
     doc = page(BOLLETTA)
     refute_nil doc.at("nav.toc")
