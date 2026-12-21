@@ -414,6 +414,16 @@ class SiteTest < Minitest::Test
     assert_match(/padding:/, rule, "su mobile i link della nav devono avere meno padding")
   end
 
+  # --- le pagine inglesi non portano metadati italiani -----------------------
+
+  def test_en_pages_have_english_metadata
+    %w[/en/ /en/archives/ /en/categories/ /en/tags/ /en/projects/ /en/about/ /en/posts/hello-world/ /en/categories/hello-world/ /en/tags/hello-world/].each do |path|
+      doc = page(path)
+      meta = [doc.at("title")&.text, doc.at("meta[name=description]")&.[]("content"), doc.at("meta[property='og:description']")&.[]("content")].compact.join(" ")
+      refute_match(/Incidenti veri|Un angolo personale|Faccio il Solution|passa a trovarmi/i, meta, "metadati italiani in #{path}")
+    end
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"

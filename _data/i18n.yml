@@ -5,6 +5,8 @@
 
 it:
   html_lang: it-IT
+  # stessa descrizione di _config.yml: serve alle pagine generate, che la leggono da qui
+  description: "Un angolo personale di internet per sviluppatori! Pensieri e contenuti tecnici su Azure, DevOps e l'ecosistema .NET. Passa a trovarmi per guide, articoli e avventure di codice."
   og_locale: it_IT
   prefix: ""
   export_lang: it_IT
@@ -79,6 +81,7 @@ it:
 
 en:
   html_lang: en-US
+  description: "A personal corner of the internet for developers! Thoughts and technical content on Azure, DevOps and the .NET ecosystem. Come by for guides, articles and coding adventures."
   og_locale: en_US
   prefix: "/en"
   export_lang: en_US

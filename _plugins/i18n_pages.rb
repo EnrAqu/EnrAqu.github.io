@@ -28,6 +28,7 @@ module I18nPages
         prefix = strings["prefix"].to_s
         common = { "lang" => lang, "locale" => strings["og_locale"] }
 
+        common["description"] = strings["description"]
         paginate_home(site, lang, posts, prefix, strings)
         taxonomy(site, posts, prefix, common, "category", "categories", "category")
         taxonomy(site, posts, prefix, common, "tag", "tags", "tag")
@@ -61,6 +62,7 @@ module I18nPages
             page.data["posts"] = slice
             page.data["pager"] = pager
             page.data["ref"] = "home-page#{n}"
+            page.data["description"] = strings["description"]
             page.data["title"] = strings["pager"]["page_of"].sub("%PAGE%", n.to_s).sub("%TOTAL%", total.to_s)
             site.pages << page
           end
