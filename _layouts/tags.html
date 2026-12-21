@@ -1,20 +1,24 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- assign entries = "" | split: "" -%}
-{%- for t in site.tags -%}
-  {%- assign padded = t[1].size | prepend: "000" | slice: -3, 3 -%}
-  {%- assign key = padded | append: "|" | append: t[0] -%}
+{%- assign lposts = site.posts | where: "lang", page.lang -%}
+{%- assign tnames = lposts | map: "tags" | join: "|" | split: "|" | uniq -%}
+{%- for tg in tnames -%}
+  {%- assign tsize = lposts | where_exp: "p", "p.tags contains tg" | size -%}
+  {%- assign padded = tsize | prepend: "000" | slice: -3, 3 -%}
+  {%- assign key = padded | append: "|" | append: tg -%}
   {%- assign entries = entries | push: key -%}
 {%- endfor -%}
 {%- assign entries = entries | sort | reverse -%}
 
 <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git tag --list <span class="dim">--sort=-count</span></div>
-<h1 class="page-title rise" style="--d:.05s">Tag</h1>
+<h1 class="page-title rise" style="--d:.05s">{{ t.tags.title }}</h1>
 
 <div class="tag-cloud rise" style="--d:.12s">
   {%- for e in entries %}
   {%- assign parts = e | split: "|" %}
-  <a class="tag-chip" href="{{ parts[1] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ parts[1] | slugify }} <span>{{ parts[0] | plus: 0 }}</span></a>
+  <a class="tag-chip" href="{{ parts[1] | slugify | prepend: '/tags/' | prepend: t.prefix | append: '/' | relative_url }}">#{{ parts[1] | slugify }} <span>{{ parts[0] | plus: 0 }}</span></a>
   {%- endfor %}
 </div>

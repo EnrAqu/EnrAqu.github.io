@@ -2,6 +2,7 @@
 layout: default
 body_class: is-post
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- include post-style.html post=page -%}
 {%- assign slug = page.slug | slugify -%}
 <article class="post">
@@ -9,8 +10,8 @@ body_class: is-post
     <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>
     <h1 style="view-transition-name: post-title-{{ slug }}">{{ page.title | escape }}</h1>
     <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-it.html date=page.date %}</time>
-      <span class="dim">·</span> {% include reading-time.html content=content %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date lang=page.lang %}</time>
+      <span class="dim">·</span> {% include reading-time.html content=content lang=page.lang %}
       {%- for c in page.categories %}
       {%- assign cd = site.data.categories[c] %}
       <a class="pill" style="--c:{{ cd.color | default: 'var(--muted)' }}" href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c | downcase }}</a>

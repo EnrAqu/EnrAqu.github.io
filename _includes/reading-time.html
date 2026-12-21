@@ -2,4 +2,4 @@
 {%- assign _words = _text | number_of_words -%}
 {%- assign _min = _words | divided_by: 200.0 | ceil -%}
 {%- if _min < 1 -%}{%- assign _min = 1 -%}{%- endif -%}
-{{ _min }} min
+{{ _min }} {{ site.data.i18n[include.lang].post.read_time }}

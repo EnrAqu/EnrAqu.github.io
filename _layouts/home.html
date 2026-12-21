@@ -1,12 +1,13 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- if paginator.page == 1 -%}
   {% include hero.html %}
   {%- assign base_delay = 0.5 -%}
 {%- else -%}
   <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> less blog.md <span class="dim">--page {{ paginator.page }}</span></div>
-  <h1 class="page-title rise" style="--d:.05s">Pagina {{ paginator.page }} di {{ paginator.total_pages }}</h1>
+  <h1 class="page-title rise" style="--d:.05s">{{ t.pager.page_of | replace: "%PAGE%", paginator.page | replace: "%TOTAL%", paginator.total_pages }}</h1>
   {%- assign base_delay = 0.1 -%}
 {%- endif -%}
 
@@ -18,7 +19,7 @@ layout: default
 </div>
 
 {%- if paginator.total_pages > 1 %}
-<nav class="pager" aria-label="Pagine">
+<nav class="pager" aria-label="{{ t.pager.aria }}">
   {%- if paginator.previous_page %}
   <a href="{{ paginator.previous_page_path | relative_url }}">← less --page {{ paginator.previous_page }}</a>
   {%- else %}<span></span>{% endif %}

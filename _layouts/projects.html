@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> gh repo list {{ site.github.username }} <span class="dim">--public</span></div>
-<h1 class="page-title rise" style="--d:.05s">Progetti</h1>
-<p class="lead rise" style="--d:.1s">I miei repo pubblici. Tutto il resto è su <a href="https://github.com/{{ site.github.username }}">GitHub</a>.</p>
+<h1 class="page-title rise" style="--d:.05s">{{ t.projects.title }}</h1>
+<p class="lead rise" style="--d:.1s">{{ t.projects.lead_before }} <a href="https://github.com/{{ site.github.username }}">GitHub</a>.</p>
 
 {%- assign projects = site.projects | sort: "order" %}
 <div class="repos">

@@ -1,7 +1,8 @@
+{%- assign t = site.data.i18n[page.lang] -%}
 <aside class="toc-wrap" hidden>
   <details class="toc-details">
-    <summary>## indice</summary>
-    <nav class="toc" aria-label="Indice del post"></nav>
+    <summary>{{ t.post.toc_title }}</summary>
+    <nav class="toc" aria-label="{{ t.post.toc_aria }}"></nav>
   </details>
 </aside>
 <script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>

@@ -1,10 +1,11 @@
+{%- assign t = site.data.i18n[page.lang] -%}
 <footer class="site-footer">
   <p>© {{ 'now' | date: '%Y' }} {{ site.social.name }} <span class="dim">·</span> <span class="dim">CC BY 4.0</span></p>
-  <nav aria-label="Link del footer">
+  <nav aria-label="{{ t.footer.aria }}">
     <a href="https://github.com/{{ site.github.username }}">github</a>
     <a href="mailto:{{ site.social.email }}">mail</a>
-    <a href="{{ '/tags/' | relative_url }}">~/tags</a>
-    <a href="{{ '/archives/' | relative_url }}">~/archivi</a>
-    <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+    <a href="{{ t.prefix | append: '/tags/' | relative_url }}">{{ t.footer.tags }}</a>
+    <a href="{{ t.prefix | append: '/archives/' | relative_url }}">{{ t.footer.archives }}</a>
+    <a href="{{ t.prefix | append: '/feed.xml' | relative_url }}">{{ t.footer.rss }}</a>
   </nav>
 </footer>

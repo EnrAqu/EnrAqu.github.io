@@ -84,10 +84,32 @@ class SiteTest < Minitest::Test
 
   # --- Task 2 ---------------------------------------------------------------
 
-  def test_html_lang_is_italian
-    all_html_pages.each do |path, doc|
-      assert_equal "it-IT", doc.at("html")&.[]("lang"), "lang sbagliato in #{path}"
+  def i18n
+    @i18n ||= YAML.safe_load(File.read(File.join(ROOT, "_data/i18n.yml")))
+  end
+
+  # lingua di una pagina dal suo percorso: /en/... è inglese, il resto italiano
+  def lang_of(path)
+    path.start_with?("/en/") ? "en" : "it"
+  end
+
+  def leaf_keys(hash, prefix = "")
+    hash.flat_map do |k, v|
+      v.is_a?(Hash) ? leaf_keys(v, "#{prefix}#{k}.") : ["#{prefix}#{k}"]
     end
+  end
+
+  def test_html_lang_follows_page
+    all_html_pages.each do |path, doc|
+      next if path == "/404.html" # bilingue: lingua principale italiana
+      assert_equal i18n.fetch(lang_of(path)).fetch("html_lang"), doc.at("html")&.[]("lang"), "lang sbagliato in #{path}"
+    end
+    assert_equal "it-IT", page("/").at("html")["lang"]
+  end
+
+  def test_i18n_keys_match
+    assert_equal %w[en it], i18n.keys.sort
+    assert_equal leaf_keys(i18n["it"]).sort, leaf_keys(i18n["en"]).sort
   end
 
   def test_nav_has_terminal_items

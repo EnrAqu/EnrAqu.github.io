@@ -1,0 +1,150 @@
+# Testi dell'interfaccia, per lingua. Li leggono layout e include con
+#   {% assign t = site.data.i18n[page.lang] %}
+# it ed en devono avere le stesse chiavi (lo controlla test/site_test.rb).
+# `prefix` è il prefisso degli URL della lingua: vuoto per l'italiano (lingua principale).
+
+it:
+  html_lang: it-IT
+  og_locale: it_IT
+  prefix: ""
+  export_lang: it_IT
+  nav:
+    aria: Principale
+    home: "~/home"
+    categories: "~/categorie"
+    about: git whoami
+    projects: git clone
+    search_aria: "Cerca (⌘K)"
+    theme_aria: Cambia tema
+    lang_aria: "Cambia lingua: inglese"
+  lang_switch:
+    label: lang --en
+    code: en
+  footer:
+    aria: Link del footer
+    tags: "~/tags"
+    archives: "~/archivi"
+    rss: rss
+  hero:
+    title: Azure dal campo
+    hello: Ciao, sono Enrico
+    tagline: Incidenti veri su Azure, DevOps e .NET, e come li ho risolti.
+  pager:
+    aria: Pagine
+    page_of: "Pagina %PAGE% di %TOTAL%"
+  post:
+    read_time: min
+    count_one: post
+    count_other: post
+    comments_aria: Commenti
+    toc_title: "## indice"
+    toc_aria: Indice del post
+  months: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
+  search:
+    aria: Cerca nel blog
+    placeholder: "bicep, timeout, log analytics…"
+    hint_move: per muoverti
+    hint_open: per aprire
+    key_enter: invio
+    loading: "carico l'indice…"
+    empty: "grep: nessun risultato"
+    unavailable: "indice non disponibile 🙃"
+  archives:
+    title: Archivi
+  categories:
+    title: Categorie
+    kicker: "ls categorie/"
+    azure_label: tutto Azure
+  tags:
+    title: Tag
+    all_tags: "← tutti i tag"
+    featured_tag: azure-dal-campo
+  projects:
+    title: Progetti
+    lead_before: "I miei repo pubblici. Tutto il resto è su"
+    open_github: "Apri su GitHub →"
+    copy: copia
+  whoami:
+    title: "Ciao, sono Enrico"
+    stat_posts: post
+    stat_categories: categorie
+    stat_field: dal campo
+  not_found:
+    cmd: "cd questa-pagina"
+    comment: "# la pagina non esiste (o non esiste più). prova da qui:"
+    home: "cd ~/home"
+    categories: "cd ~/categorie"
+    archives: "cd ~/archivi"
+
+en:
+  html_lang: en-US
+  og_locale: en_US
+  prefix: "/en"
+  export_lang: en_US
+  nav:
+    aria: Main
+    home: "~/home"
+    categories: "~/categories"
+    about: git whoami
+    projects: git clone
+    search_aria: "Search (⌘K)"
+    theme_aria: Toggle theme
+    lang_aria: "Switch language: Italian"
+  lang_switch:
+    label: lang --it
+    code: it
+  footer:
+    aria: Footer links
+    tags: "~/tags"
+    archives: "~/archives"
+    rss: rss
+  hero:
+    title: Azure from the field
+    hello: "Hi, I'm Enrico"
+    tagline: Real incidents on Azure, DevOps and .NET, and how I solved them.
+  pager:
+    aria: Pages
+    page_of: "Page %PAGE% of %TOTAL%"
+  post:
+    read_time: min read
+    count_one: post
+    count_other: posts
+    comments_aria: Comments
+    toc_title: "## contents"
+    toc_aria: Post contents
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  search:
+    aria: Search the blog
+    placeholder: "bicep, timeout, log analytics…"
+    hint_move: to move
+    hint_open: to open
+    key_enter: enter
+    loading: "loading the index…"
+    empty: "grep: no results"
+    unavailable: "index not available 🙃"
+  archives:
+    title: Archives
+  categories:
+    title: Categories
+    kicker: "ls categories/"
+    azure_label: all of Azure
+  tags:
+    title: Tags
+    all_tags: "← all tags"
+    featured_tag: azure-from-the-field
+  projects:
+    title: Projects
+    lead_before: "My public repos. Everything else is on"
+    open_github: "Open on GitHub →"
+    copy: copy
+  whoami:
+    title: "Hi, I'm Enrico"
+    stat_posts: posts
+    stat_categories: categories
+    stat_field: from the field
+  not_found:
+    cmd: "cd this-page"
+    comment: "# this page doesn't exist (or doesn't anymore). start here:"
+    home: "cd ~/home"
+    categories: "cd ~/categories"
+    archives: "cd ~/archives"

@@ -3,12 +3,13 @@
   Stessi view-transition-name dell'intestazione della pagina di categoria (category.html).
 {%- endcomment -%}
 {%- assign cname = include.name -%}
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- assign cd = site.data.categories[cname] -%}
 {%- assign cslug = cname | slugify -%}
-{%- if cname == "Azure" -%}{%- assign clabel = "tutto Azure" -%}{%- else -%}{%- assign clabel = cname -%}{%- endif -%}
-<a class="cat-tile rise" href="{{ cslug | prepend: '/categories/' | append: '/' | relative_url }}" style="--c:{{ cd.color | default: 'var(--muted)' }}; --d:{{ include.delay | default: 0 }}s; view-transition-name: cat-{{ cslug }}">
+{%- if cname == "Azure" -%}{%- assign clabel = t.categories.azure_label -%}{%- else -%}{%- assign clabel = cname -%}{%- endif -%}
+<a class="cat-tile rise" href="{{ cslug | prepend: '/categories/' | prepend: t.prefix | append: '/' | relative_url }}" style="--c:{{ cd.color | default: 'var(--muted)' }}; --d:{{ include.delay | default: 0 }}s; view-transition-name: cat-{{ cslug }}">
   <span class="cat-icon" aria-hidden="true">{{ cd.emoji | default: "📝" }}</span>
   <h2 style="view-transition-name: cat-title-{{ cslug }}">{{ clabel }}</h2>
   {%- if cd.desc %}<p>{{ cd.desc }}</p>{% endif %}
-  <span class="cat-count">{{ include.count }} post</span>
+  <span class="cat-count">{{ include.count }} {% if include.count == 1 %}{{ t.post.count_one }}{% else %}{{ t.post.count_other }}{% endif %}</span>
 </a>

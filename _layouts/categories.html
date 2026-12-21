@@ -1,17 +1,21 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- comment -%} ordina per numero di post: chiavi "NNN|nome", poi sort + reverse {%- endcomment -%}
 {%- assign entries = "" | split: "" -%}
-{%- for c in site.categories -%}
-  {%- assign padded = c[1].size | prepend: "000" | slice: -3, 3 -%}
-  {%- assign key = padded | append: "|" | append: c[0] -%}
+{%- assign lposts = site.posts | where: "lang", page.lang -%}
+{%- assign cnames = lposts | map: "categories" | join: "|" | split: "|" | uniq -%}
+{%- for c in cnames -%}
+  {%- assign csize = lposts | where_exp: "p", "p.categories contains c" | size -%}
+  {%- assign padded = csize | prepend: "000" | slice: -3, 3 -%}
+  {%- assign key = padded | append: "|" | append: c -%}
   {%- assign entries = entries | push: key -%}
 {%- endfor -%}
 {%- assign entries = entries | sort | reverse -%}
 
-<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> ls categorie/ <span class="dim">--sort=size</span></div>
-<h1 class="page-title rise" style="--d:.05s">Categorie</h1>
+<div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> {{ t.categories.kicker }} <span class="dim">--sort=size</span></div>
+<h1 class="page-title rise" style="--d:.05s">{{ t.categories.title }}</h1>
 
 <div class="cat-tiles">
   {%- for e in entries %}

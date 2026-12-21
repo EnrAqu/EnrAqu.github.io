@@ -1,0 +1,7 @@
+{%- comment -%}
+  Uso: {% include date.html date=p.date lang=p.lang %}
+  Data corta nella lingua data: "18 dic 2026" (it), "18 Dec 2026" (en). Mesi in _data/i18n.yml.
+{%- endcomment -%}
+{%- assign _mesi = site.data.i18n[include.lang].months -%}
+{%- assign _m = include.date | date: "%-m" | minus: 1 -%}
+{{ include.date | date: "%-d" }} {{ _mesi[_m] }} {{ include.date | date: "%Y" }}

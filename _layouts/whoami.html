@@ -1,8 +1,12 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lposts = site.posts | where: "lang", page.lang -%}
+{%- assign cnames = lposts | map: "categories" | join: "|" | split: "|" | uniq -%}
+{%- assign featured = lposts | where_exp: "p", "p.tags contains t.tags.featured_tag" -%}
 <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git whoami</div>
-<h1 class="page-title rise" style="--d:.05s">Ciao, sono Enrico <span class="wave" aria-hidden="true">👋</span></h1>
+<h1 class="page-title rise" style="--d:.05s">{{ t.whoami.title }} <span class="wave" aria-hidden="true">👋</span></h1>
 
 <div class="whoami">
   <div class="term rise" style="--d:.1s">
@@ -12,9 +16,9 @@ layout: default
 
   <div class="whoami-side">
     <div class="stats">
-      <div class="stat rise" style="--d:.15s"><b data-count="{{ site.posts.size }}">{{ site.posts.size }}</b><span>post</span></div>
-      <div class="stat rise" style="--d:.2s"><b data-count="{{ site.categories.size }}">{{ site.categories.size }}</b><span>categorie</span></div>
-      <div class="stat rise" style="--d:.25s"><b data-count="{{ site.tags['azure-dal-campo'].size }}">{{ site.tags['azure-dal-campo'].size }}</b><span>dal campo</span></div>
+      <div class="stat rise" style="--d:.15s"><b data-count="{{ lposts.size }}">{{ lposts.size }}</b><span>{{ t.whoami.stat_posts }}</span></div>
+      <div class="stat rise" style="--d:.2s"><b data-count="{{ cnames.size }}">{{ cnames.size }}</b><span>{{ t.whoami.stat_categories }}</span></div>
+      <div class="stat rise" style="--d:.25s"><b data-count="{{ featured.size }}">{{ featured.size }}</b><span>{{ t.whoami.stat_field }}</span></div>
     </div>
 
     <div class="whoami-text prose rise" style="--d:.3s">

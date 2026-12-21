@@ -4,6 +4,7 @@
   cliccandola, la card "diventa" l'intestazione della pagina che si apre.
 {%- endcomment -%}
 {%- assign p = include.post -%}
+{%- assign t = site.data.i18n[p.lang] -%}
 {%- include post-style.html post=p -%}
 {%- assign slug = p.slug | slugify -%}
 {%- assign intro = p.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncatewords: 24, "…" -%}
@@ -13,6 +14,6 @@
   <p>{{ intro }}</p>
   <div class="tile-meta">
     {% if post_cat %}<span class="pill">{{ post_cat | downcase }}</span>{% endif %}
-    <span>{% include date-it.html date=p.date %} · {% include reading-time.html content=p.content %}</span>
+    <span>{% include date.html date=p.date lang=p.lang %} · {% include reading-time.html content=p.content lang=p.lang %}</span>
   </div>
 </a>

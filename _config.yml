@@ -68,6 +68,33 @@ collections:
     permalink: /projects/:name/
 
 defaults:
+  # Lingua di ogni pagina (it = principale, en = versione inglese sotto /en/).
+  # I testi dell'interfaccia sono in _data/i18n.yml. `locale` serve a jekyll-seo-tag per og:locale.
+  - scope:
+      path: ""
+    values:
+      lang: it
+      locale: it_IT
+  - scope:
+      path: _posts/en
+    values:
+      lang: en
+      locale: en_US
+  - scope:
+      path: _tabs/en
+    values:
+      lang: en
+      locale: en_US
+  - scope:
+      path: _projects/en
+    values:
+      lang: en
+      locale: en_US
+  - scope:
+      path: en
+    values:
+      lang: en
+      locale: en_US
   - scope:
       path: ""
       type: posts

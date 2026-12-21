@@ -1,5 +1,6 @@
 {%- assign g = site.comments.giscus -%}
-<section class="comments" aria-label="Commenti">
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="comments" aria-label="{{ t.post.comments_aria }}">
   <h2 class="comments-title"><span class="dim">$</span> git log --comments</h2>
   <script src="https://giscus.app/client.js"
           data-repo="{{ g.repo }}"

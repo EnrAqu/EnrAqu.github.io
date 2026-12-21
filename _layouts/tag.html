@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> git log --grep <span class="dim">"#{{ page.title | slugify }}"</span></div>
 <h1 class="page-title rise" style="--d:.05s">#{{ page.title | slugify }} <span class="dim">({{ page.posts.size }})</span></h1>
-<p class="rise" style="--d:.1s"><a href="{{ '/tags/' | relative_url }}">← tutti i tag</a></p>
+<p class="rise" style="--d:.1s"><a href="{{ t.prefix | append: '/tags/' | relative_url }}">{{ t.tags.all_tags }}</a></p>
 
 <div class="tiles">
   {%- for p in page.posts %}
