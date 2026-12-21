@@ -26,5 +26,5 @@
 <link rel="alternate" hreflang="x-default" href="{{ _host | append: alt_url }}" />
 {%- endif %}
 {%- endif %}
-{% feed_meta %}
+<link type="application/atom+xml" rel="alternate" href="{{ site.url | downcase | append: site.baseurl | append: site.data.i18n[page.lang].prefix | append: '/feed.xml' }}" title="{{ site.title | escape }}" />
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>

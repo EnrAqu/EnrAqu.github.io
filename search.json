@@ -2,22 +2,4 @@
 layout: null
 sitemap: false
 ---
-{%- assign lposts = site.posts | where: "lang", page.lang -%}
-[
-{%- for p in lposts %}
-  {%- include post-style.html post=p %}
-  {%- capture text %}{% include plain-text.html content=p.content %}{% endcapture %}
-  {%- assign intro = p.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncate: 200, "…" %}
-  {
-    "title": {{ p.title | jsonify }},
-    "url": {{ p.url | relative_url | jsonify }},
-    "date": {{ p.date | date: "%Y-%m-%d" | jsonify }},
-    "categories": {{ p.categories | jsonify }},
-    "tags": {{ p.tags | jsonify }},
-    "emoji": {{ post_emoji | jsonify }},
-    "color": {{ post_color | jsonify }},
-    "excerpt": {{ intro | jsonify }},
-    "content": {{ text | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&amp;", "&" | jsonify }}
-  }{% unless forloop.last %},{% endunless %}
-{%- endfor %}
-]
+{%- include search-index.json -%}

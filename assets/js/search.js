@@ -7,6 +7,8 @@
   let index = null;
   let loading = null;
   let active = 0;
+  // testi dell'interfaccia: arrivano dalla pagina (data-msg-*), nella lingua della pagina
+  const { msgLoading, msgEmpty, msgUnavailable } = dlg.dataset;
 
   const norm = (s) => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -25,10 +27,17 @@
         })
         .catch(() => {
           loading = null; // alla prossima apertura si riprova
-          list.innerHTML = '<li class="search-empty">indice non disponibile 🙃</li>';
+          showMessage(msgUnavailable);
         });
     }
     return loading;
+  }
+
+  function showMessage(text) {
+    const li = document.createElement('li');
+    li.className = 'search-empty';
+    li.textContent = text;
+    list.replaceChildren(li);
   }
 
   function open() {
@@ -40,7 +49,7 @@
   }
 
   function render() {
-    if (!index) { list.innerHTML = '<li class="search-empty">carico l\'indice…</li>'; return; }
+    if (!index) { showMessage(msgLoading); return; }
     const q = norm(input.value.trim());
     const terms = q.split(/\s+/).filter(Boolean);
     // punteggio: titolo > categorie/tag > testo; a parità, il più recente (l'indice è già in ordine di data)
@@ -54,7 +63,7 @@
     active = 0;
     list.replaceChildren();
     if (!hits.length) {
-      list.innerHTML = '<li class="search-empty">grep: nessun risultato</li>';
+      showMessage(msgEmpty);
       return;
     }
     hits.forEach((p, i) => {

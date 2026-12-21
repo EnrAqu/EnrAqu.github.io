@@ -328,6 +328,51 @@ class SiteTest < Minitest::Test
     assert_includes text, "this page doesn't exist"
   end
 
+  # --- versione inglese: ricerca, feed, commenti, SEO ------------------------
+
+  def test_search_index_per_language
+    it_index = JSON.parse(File.read(File.join(SITE, "search.json")))
+    en_index = JSON.parse(File.read(File.join(SITE, "en/search.json")))
+    assert_equal posts_front_matter.size, it_index.size
+    assert_equal en_posts_front_matter.size, en_index.size
+    it_index.each { |e| assert e["url"].start_with?("/posts/"), "URL non italiano nell'indice: #{e['url']}" }
+    en_index.each { |e| assert e["url"].start_with?("/en/posts/"), "URL non inglese nell'indice: #{e['url']}" }
+    assert_equal "/en/search.json", page("/en/").at("dialog#search")["data-index"]
+    assert_equal "/search.json", page("/").at("dialog#search")["data-index"]
+  end
+
+  def test_feed_per_language
+    { "/feed.xml" => ["/posts/", posts_front_matter.size], "/en/feed.xml" => ["/en/posts/", en_posts_front_matter.size] }.each do |path, (prefix, count)|
+      doc = Nokogiri::XML(File.read(File.join(SITE, path))) { |c| c.strict }
+      doc.remove_namespaces!
+      assert_equal "feed", doc.root.name
+      links = doc.xpath("//entry/link/@href").map(&:value)
+      assert_equal [count, 10].min, links.size, "numero di voci in #{path}"
+      links.each { |l| assert l.sub(%r{\Ahttps://[^/]+}, "").start_with?(prefix), "voce fuori lingua in #{path}: #{l}" }
+    end
+    assert_equal "#{SITE_URL}/feed.xml", page("/").at("link[type='application/atom+xml']")["href"]
+    assert_equal "#{SITE_URL}/en/feed.xml", page("/en/").at("link[type='application/atom+xml']")["href"]
+    assert_includes page("/en/").at("footer").css("a").map { |a| a["href"] }, "/en/feed.xml"
+  end
+
+  def test_giscus_lang_follows_page
+    assert_equal "it", page("/posts/hello-world/").at('script[src="https://giscus.app/client.js"]')["data-lang"]
+    assert_equal "en", page("/en/posts/hello-world/").at('script[src="https://giscus.app/client.js"]')["data-lang"]
+    assert_equal "pathname", page("/en/posts/hello-world/").at('script[src="https://giscus.app/client.js"]')["data-mapping"]
+  end
+
+  def test_og_locale_follows_page
+    assert_equal "it_IT", page("/about/").at("meta[property='og:locale']")["content"]
+    assert_equal "en_US", page("/en/about/").at("meta[property='og:locale']")["content"]
+    assert_equal "en_US", page("/en/posts/hello-world/").at("meta[property='og:locale']")["content"]
+  end
+
+  def test_search_js_reads_messages_from_the_page
+    js = File.read(File.join(SITE, "assets/js/search.js"))
+    refute_includes js, "nessun risultato"
+    assert_includes js, "msgEmpty"
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"

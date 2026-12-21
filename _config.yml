@@ -36,11 +36,10 @@ comments:
     category: Announcements
     category_id: DIC_kwDOQfd0wM4DHZop
     mapping: pathname
-    lang: it # giscus usa 'it', non 'it-IT'
+    # la lingua del widget segue la pagina (page.lang: it/en)
 
 plugins:
   - jekyll-seo-tag
-  - jekyll-feed
   - jekyll-sitemap
 
 # Home paginata, categorie e tag: _plugins/i18n_pages.rb (per lingua).
