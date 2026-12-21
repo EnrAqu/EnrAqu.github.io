@@ -6,7 +6,7 @@ layout: default
 <h1 class="page-title rise" style="--d:.05s">{{ t.projects.title }}</h1>
 <p class="lead rise" style="--d:.1s">{{ t.projects.lead_before }} <a href="https://github.com/{{ site.github.username }}">GitHub</a>.</p>
 
-{%- assign projects = site.projects | sort: "order" %}
+{%- assign projects = site.projects | where: "lang", page.lang | sort: "order" %}
 <div class="repos">
   {%- for p in projects %}
   {%- assign delay = forloop.index0 | times: 0.08 | plus: 0.15 %}

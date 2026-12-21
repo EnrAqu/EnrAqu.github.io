@@ -1,5 +1,6 @@
 ---
 title: BookStackDocker
+ref: bookstackdocker
 order: 1
 repo: BookStackDocker
 badge: "📦"

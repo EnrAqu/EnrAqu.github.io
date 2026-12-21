@@ -1,0 +1,3 @@
+{%- include lang-alt.html -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<a class="lang-switch" href="{{ alt_url | relative_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" data-lang-switch data-lang-export="{{ site.data.i18n[alt_lang].export_lang }}" aria-label="{{ t.nav.lang_aria }}">{{ t.lang_switch.label }}</a>

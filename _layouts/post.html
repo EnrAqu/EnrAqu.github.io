@@ -4,7 +4,8 @@ body_class: is-post
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- include post-style.html post=page -%}
-{%- assign slug = page.slug | slugify -%}
+{%- comment -%} stessi nomi nelle due lingue: il post inglese usa lo slug italiano (ref) {%- endcomment -%}
+{%- assign slug = page.ref | default: page.slug | slugify -%}
 <article class="post">
   <header class="post-head" style="--c:{{ post_color }}; view-transition-name: post-{{ slug }}">
     <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>

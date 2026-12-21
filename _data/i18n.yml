@@ -54,6 +54,7 @@ it:
   categories:
     title: Categorie
     kicker: "ls categorie/"
+    desc_key: desc
     azure_label: tutto Azure
   tags:
     title: Tag
@@ -70,7 +71,7 @@ it:
     stat_categories: categorie
     stat_field: dal campo
   not_found:
-    cmd: "cd questa-pagina"
+    path: questa-pagina
     comment: "# la pagina non esiste (o non esiste più). prova da qui:"
     home: "cd ~/home"
     categories: "cd ~/categorie"
@@ -127,6 +128,7 @@ en:
   categories:
     title: Categories
     kicker: "ls categories/"
+    desc_key: desc_en
     azure_label: all of Azure
   tags:
     title: Tags
@@ -143,7 +145,7 @@ en:
     stat_categories: categories
     stat_field: from the field
   not_found:
-    cmd: "cd this-page"
+    path: this-page
     comment: "# this page doesn't exist (or doesn't anymore). start here:"
     home: "cd ~/home"
     categories: "cd ~/categories"

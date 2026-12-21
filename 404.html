@@ -4,11 +4,16 @@ title: "404"
 permalink: /404.html
 sitemap: false
 ---
-<section class="notfound">
-  <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> cd <span id="nf-path">questa-pagina</span></div>
+{%- comment -%} GitHub Pages serve una sola 404 per tutto il sito: è bilingue. {%- endcomment -%}
+{%- assign langs = "it,en" | split: "," %}
+{%- for l in langs %}
+{%- assign t = site.data.i18n[l] %}
+<section class="notfound" lang="{{ t.html_lang }}">
+  <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> cd <span class="nf-path">{{ t.not_found.path }}</span></div>
   <pre class="rise" style="--d:.15s"><span class="err">bash: cd: no such file or directory</span>
 
-<span class="dim"># la pagina non esiste (o non esiste più). prova da qui:</span>
-<a href="{{ '/' | relative_url }}">cd ~/home</a>    <a href="{{ '/categories/' | relative_url }}">cd ~/categorie</a>    <a href="{{ '/archives/' | relative_url }}">cd ~/archivi</a></pre>
+<span class="dim">{{ t.not_found.comment }}</span>
+<a href="{{ t.prefix | append: '/' | relative_url }}">{{ t.not_found.home }}</a>    <a href="{{ t.prefix | append: '/categories/' | relative_url }}">{{ t.not_found.categories }}</a>    <a href="{{ t.prefix | append: '/archives/' | relative_url }}">{{ t.not_found.archives }}</a></pre>
 </section>
-<script>document.getElementById('nf-path').textContent = location.pathname;</script>
+{%- endfor %}
+<script>document.querySelectorAll('.nf-path').forEach(function (e) { e.textContent = location.pathname; });</script>

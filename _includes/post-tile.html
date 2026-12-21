@@ -6,7 +6,7 @@
 {%- assign p = include.post -%}
 {%- assign t = site.data.i18n[p.lang] -%}
 {%- include post-style.html post=p -%}
-{%- assign slug = p.slug | slugify -%}
+{%- assign slug = p.ref | default: p.slug | slugify -%}
 {%- assign intro = p.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncatewords: 24, "…" -%}
 <a class="tile rise" href="{{ p.url | relative_url }}" style="--c:{{ post_color }}; --d:{{ include.delay | default: 0 }}s; view-transition-name: post-{{ slug }}">
   <span class="post-icon" style="view-transition-name: post-icon-{{ slug }}" aria-hidden="true">{{ post_emoji }}</span>

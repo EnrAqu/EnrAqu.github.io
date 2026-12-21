@@ -10,7 +10,8 @@ layout: default
   <a class="back" href="{{ t.prefix | append: '/categories/' | relative_url }}">← cd ..</a>
   <span class="cat-icon" aria-hidden="true">{{ cd.emoji | default: "📝" }}</span>
   <h1 style="view-transition-name: cat-title-{{ cslug }}">{{ clabel }}</h1>
-  {%- if cd.desc %}<p>{{ cd.desc }}</p>{% endif %}
+  {%- assign cdesc = cd[t.categories.desc_key] -%}
+  {%- if cdesc %}<p>{{ cdesc }}</p>{% endif %}
   <span class="cat-count">{{ page.posts.size }} {% if page.posts.size == 1 %}{{ t.post.count_one }}{% else %}{{ t.post.count_other }}{% endif %}</span>
 </header>
 

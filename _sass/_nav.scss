@@ -53,8 +53,20 @@
 }
 .site-tools button:hover { color: var(--strong); border-color: var(--azure); }
 
-/* tema e ricerca funzionano solo con JS, che imposta data-theme */
-:root:not([data-theme]) .site-tools { display: none; }
+.lang-switch {
+  font: 12px var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.lang-switch:hover { color: var(--strong); border-color: var(--azure); }
+
+/* tema e ricerca funzionano solo con JS, che imposta data-theme; lo switch lingua è un link e resta */
+:root:not([data-theme]) .site-tools button { display: none; }
 
 /* il pulsante mostra il tema verso cui si passa, senza bisogno di JS */
 :root[data-theme="dark"] .theme-toggle .to-dark,

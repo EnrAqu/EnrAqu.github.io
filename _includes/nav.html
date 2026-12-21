@@ -11,6 +11,7 @@
     <a href="{{ t.prefix | append: '/projects/' | relative_url }}"{% if first == 'projects' %} aria-current="page"{% endif %}>{{ t.nav.projects }}</a>
   </nav>
   <div class="site-tools">
+    {% include lang-switch.html %}
     <button type="button" class="search-open" data-search-open aria-label="{{ t.nav.search_aria }}">grep<kbd>⌘K</kbd></button>
     <button type="button" class="theme-toggle" data-theme-toggle aria-label="{{ t.nav.theme_aria }}">
       <span class="to-light">theme --light</span><span class="to-dark">theme --dark</span>

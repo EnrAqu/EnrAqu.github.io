@@ -10,6 +10,7 @@
 <a class="cat-tile rise" href="{{ cslug | prepend: '/categories/' | prepend: t.prefix | append: '/' | relative_url }}" style="--c:{{ cd.color | default: 'var(--muted)' }}; --d:{{ include.delay | default: 0 }}s; view-transition-name: cat-{{ cslug }}">
   <span class="cat-icon" aria-hidden="true">{{ cd.emoji | default: "📝" }}</span>
   <h2 style="view-transition-name: cat-title-{{ cslug }}">{{ clabel }}</h2>
-  {%- if cd.desc %}<p>{{ cd.desc }}</p>{% endif %}
+  {%- assign cdesc = cd[t.categories.desc_key] -%}
+  {%- if cdesc %}<p>{{ cdesc }}</p>{% endif %}
   <span class="cat-count">{{ include.count }} {% if include.count == 1 %}{{ t.post.count_one }}{% else %}{{ t.post.count_other }}{% endif %}</span>
 </a>

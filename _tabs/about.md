@@ -1,6 +1,7 @@
 ---
 layout: whoami
 title: git whoami
+ref: about
 order: 4
 # Testo della finestra terminale: whoami.js lo "ridigita" con l'evidenziazione.
 # Senza JS si vede così com'è.

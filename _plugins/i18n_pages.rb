@@ -60,6 +60,7 @@ module I18nPages
             page.data.merge!(src.data.reject { |k, _| %w[permalink].include?(k) })
             page.data["posts"] = slice
             page.data["pager"] = pager
+            page.data["ref"] = "home-page#{n}"
             page.data["title"] = strings["pager"]["page_of"].sub("%PAGE%", n.to_s).sub("%TOTAL%", total.to_s)
             site.pages << page
           end
@@ -80,6 +81,7 @@ module I18nPages
         page.data.merge!(common)
         page.data["layout"] = layout
         page.data["type"] = kind
+        page.data["ref"] = "category-#{slug}" if kind == "category"
         page.data["title"] = name
         page.data["posts"] = group
         site.pages << page

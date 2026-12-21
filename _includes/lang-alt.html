@@ -1,0 +1,30 @@
+{%- comment -%}
+  Calcola la traduzione della pagina corrente. Imposta:
+    alt_lang   la lingua dell'altra versione (it/en)
+    alt_url    l'URL della traduzione; se non c'è, la pagina di riferimento dell'altra lingua
+    alt_found  true solo se esiste davvero una traduzione di questa pagina
+  Post italiano -> post inglese con ref == slug; post inglese -> post italiano con slug == ref.
+  Le altre pagine si trovano per `ref`. Le pagine dei tag non hanno traduzione (i tag inglesi
+  sono diversi): portano all'elenco dei tag dell'altra lingua.
+{%- endcomment -%}
+{%- if page.lang == "en" -%}{%- assign alt_lang = "it" -%}{%- else -%}{%- assign alt_lang = "en" -%}{%- endif -%}
+{%- assign _alt_prefix = site.data.i18n[alt_lang].prefix -%}
+{%- assign alt_url = _alt_prefix | append: "/" -%}
+{%- assign alt_found = false -%}
+{%- assign _hit = nil -%}
+{%- if page.collection == "posts" -%}
+  {%- if page.lang == "it" -%}
+    {%- assign _hit = site.posts | where: "lang", alt_lang | where: "ref", page.slug | first -%}
+  {%- else -%}
+    {%- assign _hit = site.posts | where: "lang", alt_lang | where: "slug", page.ref | first -%}
+  {%- endif -%}
+{%- elsif page.ref -%}
+  {%- assign _cands = site.pages | concat: site.tabs | concat: site.projects -%}
+  {%- assign _hit = _cands | where: "lang", alt_lang | where: "ref", page.ref | first -%}
+{%- elsif page.type == "tag" -%}
+  {%- assign alt_url = _alt_prefix | append: "/tags/" -%}
+{%- endif -%}
+{%- if _hit -%}
+  {%- assign alt_url = _hit.url -%}
+  {%- assign alt_found = true -%}
+{%- endif -%}

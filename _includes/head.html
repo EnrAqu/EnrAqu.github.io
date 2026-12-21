@@ -9,11 +9,22 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fa">
 {% seo %}
+{%- assign _host = site.url | downcase %}
 {%- if page.pager.previous_path %}
-<link rel="prev" href="{{ page.pager.previous_path | absolute_url }}" />
+<link rel="prev" href="{{ _host | append: page.pager.previous_path }}" />
 {%- endif %}
 {%- if page.pager.next_path %}
-<link rel="next" href="{{ page.pager.next_path | absolute_url }}" />
+<link rel="next" href="{{ _host | append: page.pager.next_path }}" />
+{%- endif %}
+{%- include lang-alt.html %}
+{%- if alt_found %}
+<link rel="alternate" hreflang="{{ page.lang }}" href="{{ _host | append: page.url }}" />
+<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ _host | append: alt_url }}" />
+{%- if page.lang == "it" %}
+<link rel="alternate" hreflang="x-default" href="{{ _host | append: page.url }}" />
+{%- else %}
+<link rel="alternate" hreflang="x-default" href="{{ _host | append: alt_url }}" />
+{%- endif %}
 {%- endif %}
 {% feed_meta %}
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>

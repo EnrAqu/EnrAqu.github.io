@@ -1,4 +1,4 @@
-# Emoji, colore e descrizione per categoria: li leggono tessere, intestazioni dei post e pagina Categorie.
+# Emoji, colore e descrizione (desc = italiano, desc_en = inglese) per categoria: li leggono tessere, intestazioni dei post e pagina Categorie.
 # Un post prende quelli della sua categoria più specifica (l'ultima della lista).
 # Una categoria che manca qui usa i default: emoji 📝 e colore var(--muted).
 # Quando nasce una categoria nuova, aggiungila qui.
@@ -7,35 +7,44 @@ Azure:
   emoji: "☁️"
   color: "var(--azure)"
   desc: "Tutto quello che succede sul cloud di Microsoft."
+  desc_en: "Everything that happens on Microsoft's cloud."
 Bicep:
   emoji: "💪"
   color: "var(--orange)"
   desc: "Infrastruttura come codice, e le sue sorprese."
+  desc_en: "Infrastructure as code, and its surprises."
 Monitoring:
   emoji: "📈"
   color: "var(--yellow)"
   desc: "Log, metriche e bollette che salgono."
+  desc_en: "Logs, metrics and bills that go up."
 DevOps:
   emoji: "🚀"
   color: "var(--green)"
   desc: "Pipeline, approvazioni e deploy."
+  desc_en: "Pipelines, approvals and deploys."
 Security:
   emoji: "🔐"
   color: "var(--pink)"
   desc: "Secret, credenziali e permessi."
+  desc_en: "Secrets, credentials and permissions."
 APIM:
   emoji: "🧩"
   color: "var(--purple)"
   desc: "API Management, revisioni e policy."
+  desc_en: "API Management, revisions and policies."
 Functions:
   emoji: "⚡"
   color: "var(--sky)"
   desc: "Azure Functions dal campo."
+  desc_en: "Azure Functions from the field."
 SQL:
   emoji: "🗄️"
   color: "var(--teal)"
   desc: "Database, query plan e timeout."
+  desc_en: "Databases, query plans and timeouts."
 Microservices:
   emoji: "🧱"
   color: "var(--red)"
   desc: "Sistemi distribuiti e code."
+  desc_en: "Distributed systems and queues."

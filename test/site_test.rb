@@ -169,7 +169,7 @@ class SiteTest < Minitest::Test
   end
 
   def test_js_only_buttons_hidden_without_js
-    assert_match(/:root:not\(\[data-theme\]\)\s*\.site-tools\s*\{[^}]*display:\s*none/, css)
+    assert_match(/:root:not\(\[data-theme\]\)\s*\.site-tools\s*button\s*\{[^}]*display:\s*none/, css)
   end
 
   def luminance(hex)
@@ -258,6 +258,74 @@ class SiteTest < Minitest::Test
     else
       refute File.exist?(File.join(SITE, "en/page2/index.html")), "pagina 2 inglese senza post"
     end
+  end
+
+  # --- versione inglese: switch, hreflang, pagine ------------------------------
+
+  SITE_URL = "https://enraqu.github.io"
+
+  def test_lang_switch_points_to_existing_page
+    all_html_pages.each do |path, doc|
+      next if path == "/404.html"
+      link = doc.at("a[data-lang-switch]")
+      refute_nil link, "switch lingua mancante in #{path}"
+      target = link["href"]
+      assert site_paths.include?(target), "lo switch di #{path} porta a una pagina che non esiste: #{target}"
+      assert_equal lang_of(path) == "it" ? "en" : "it", link["hreflang"], "hreflang dello switch in #{path}"
+      assert_equal lang_of(path) == "it" ? "lang --en" : "lang --it", link.text.strip
+    end
+    assert_equal "/en/posts/hello-world/", page("/posts/hello-world/").at("a[data-lang-switch]")["href"]
+    assert_equal "/posts/hello-world/", page("/en/posts/hello-world/").at("a[data-lang-switch]")["href"]
+    assert_equal "/en/about/", page("/about/").at("a[data-lang-switch]")["href"]
+    assert_equal "/about/", page("/en/about/").at("a[data-lang-switch]")["href"]
+  end
+
+  def test_lang_switch_works_without_js
+    css_text = css
+    assert_match(/:root:not\(\[data-theme\]\)\s*\.site-tools\s*button\s*\{[^}]*display:\s*none/, css_text)
+    refute_match(/:root:not\(\[data-theme\]\)\s*\.site-tools\s*\{/, css_text)
+  end
+
+  def alternates(doc)
+    doc.css("link[rel=alternate][hreflang]").to_h { |l| [l["hreflang"], l["href"]] }
+  end
+
+  def test_hreflang_reciprocal
+    with_alternates = 0
+    all_html_pages.each do |path, doc|
+      alts = alternates(doc)
+      next if alts.empty?
+      with_alternates += 1
+      assert_equal "#{SITE_URL}#{path}", alts[lang_of(path)], "manca l'hreflang a se stessa in #{path}"
+      assert_equal alts["it"], alts["x-default"], "x-default deve puntare all'italiano in #{path}"
+      other = alts.reject { |k, _| k == lang_of(path) || k == "x-default" }
+      assert_equal 1, other.size, "una sola traduzione per #{path}"
+      other_path = other.values.first.delete_prefix(SITE_URL)
+      back = alternates(page(other_path))
+      assert_equal "#{SITE_URL}#{path}", back[lang_of(path)], "#{other_path} non rimanda a #{path}"
+    end
+    assert_operator with_alternates, :>=, 6
+  end
+
+  def test_en_pages_exist
+    %w[/en/ /en/about/ /en/projects/ /en/categories/ /en/tags/ /en/archives/].each do |path|
+      assert site_paths.include?(path), "pagina inglese mancante: #{path}"
+      assert_equal "en-US", page(path).at("html")["lang"]
+    end
+    assert site_paths.include?("/en/projects/bookstackdocker/")
+  end
+
+  def test_whoami_en_no_private_or_client_data
+    text = page("/en/about/").css(".term, .whoami-text").text
+    refute_match(/\d+\s?%|\d+\s?M\b/, text, "client figures")
+    refute_match(/[\w.+-]+@[\w-]+\.\w+/, text, "email in page content")
+    assert_includes text, '"job": "Solution Architect & Senior .NET / Azure Engineer"'
+  end
+
+  def test_404_is_bilingual
+    text = page("/404.html").at("main").text
+    assert_includes text, "la pagina non esiste"
+    assert_includes text, "this page doesn't exist"
   end
 
   # --- Task 3 ---------------------------------------------------------------
