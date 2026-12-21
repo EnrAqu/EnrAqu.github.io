@@ -6,4 +6,10 @@ tags: [Hello World]
 ref: hello-world
 ---
 
-Placeholder for the English translation (Task 7 replaces it).
+# Hello World
+
+Like any self-respecting programmer, I couldn't skip the classic "Hello World". But instead of printing it to a console, I decided to shout it to the world through this blog!
+
+So here I am, ready to share code, ideas and (inevitably) a few bugs. If you're reading this post, congratulations: you're witnessing the start of an adventure that I hope will be full of commits, pull requests and zero merge conflicts! 🚀
+
+Stay tuned! 💻✨

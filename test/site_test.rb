@@ -424,6 +424,41 @@ class SiteTest < Minitest::Test
     end
   end
 
+  # --- traduzioni dei post -----------------------------------------------------
+
+  def front_matter_of(file)
+    YAML.safe_load(File.read(file)[/\A---\n(.*?)\n---/m, 1], permitted_classes: [Date, Time])
+  end
+
+  def test_every_post_has_translation
+    it_files = Dir.glob(File.join(ROOT, "_posts/*.md")).select { |f| (fm = front_matter_of(f))["published"] != false && fm["date"].to_time <= Time.now }
+    en_files = Dir.glob(File.join(ROOT, "_posts/en/*.md"))
+    en_by_ref = en_files.to_h { |f| [front_matter_of(f)["ref"], f] }
+    it_slugs = it_files.map { |f| File.basename(f, ".md").sub(/\A\d{4}-\d\d-\d\d-/, "") }
+    it_slugs.each { |s| assert en_by_ref.key?(s), "manca la traduzione inglese di #{s}" }
+    en_by_ref.each_key { |ref| assert_includes it_slugs, ref, "ref senza post italiano: #{ref}" }
+    assert_equal en_files.size, en_by_ref.size, "due post inglesi con lo stesso ref"
+    it_files.each do |f|
+      slug = File.basename(f, ".md").sub(/\A\d{4}-\d\d-\d\d-/, "")
+      it_fm = front_matter_of(f)
+      en_fm = front_matter_of(en_by_ref[slug])
+      assert_equal it_fm["date"].to_s, en_fm["date"].to_s, "data diversa per #{slug}"
+      assert_equal it_fm["categories"], en_fm["categories"], "categorie diverse per #{slug}"
+      assert_equal it_fm["mermaid"], en_fm["mermaid"], "mermaid diverso per #{slug}"
+      assert_equal Array(it_fm["tags"]).include?("azure-dal-campo"), Array(en_fm["tags"]).include?("azure-from-the-field"), "serie azure-dal-campo per #{slug}"
+      refute_includes Array(en_fm["tags"]), "azure-dal-campo"
+      refute_includes Array(en_fm["tags"]), "pensieri"
+    end
+  end
+
+  def test_en_posts_link_inside_the_english_site
+    Dir.glob("#{SITE}/en/posts/*/index.html").each do |f|
+      Nokogiri::HTML(File.read(f)).css(".post-head a[href], .post-body a[href]").each do |a|
+        refute_match(%r{\A(https://enraqu\.github\.io)?/(posts|tags|categories|about|projects|archives)/}i, a["href"], "link italiano in un post inglese: #{f.delete_prefix(SITE)} -> #{a['href']}")
+      end
+    end
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"

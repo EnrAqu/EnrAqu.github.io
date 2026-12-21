@@ -15,13 +15,13 @@ body_class: is-post
       <span class="dim">·</span> {% include reading-time.html content=content lang=page.lang %}
       {%- for c in page.categories %}
       {%- assign cd = site.data.categories[c] %}
-      <a class="pill" style="--c:{{ cd.color | default: 'var(--muted)' }}" href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c | downcase }}</a>
+      <a class="pill" style="--c:{{ cd.color | default: 'var(--muted)' }}" href="{{ c | slugify | prepend: '/categories/' | prepend: t.prefix | append: '/' | relative_url }}">{{ c | downcase }}</a>
       {%- endfor %}
     </div>
     {%- if page.tags.size > 0 %}
     <div class="post-tags">
-      {%- for t in page.tags %}
-      <a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">#{{ t | slugify }}</a>
+      {%- for tg in page.tags %}
+      <a href="{{ tg | slugify | prepend: '/tags/' | prepend: t.prefix | append: '/' | relative_url }}">#{{ tg | slugify }}</a>
       {%- endfor %}
     </div>
     {%- endif %}
