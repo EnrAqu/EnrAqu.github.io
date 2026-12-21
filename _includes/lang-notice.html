@@ -1,0 +1,11 @@
+{%- comment -%}
+  Avviso una tantum "Read this in English": solo su pagine italiane con una traduzione vera.
+  Parte `hidden`: lo mostra assets/js/lang.js se il browser è in inglese. Nessun redirect.
+{%- endcomment -%}
+{%- include lang-alt.html -%}
+{%- if page.lang == "it" and alt_found %}
+<div class="lang-notice" data-lang-notice hidden lang="en">
+  <a href="{{ alt_url | relative_url }}" hreflang="en" data-lang-switch data-lang-export="{{ site.data.i18n.en.export_lang }}">Read this in English →</a>
+  <button type="button" aria-label="Dismiss">×</button>
+</div>
+{%- endif %}

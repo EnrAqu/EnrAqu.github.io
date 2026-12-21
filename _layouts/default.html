@@ -5,10 +5,12 @@
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 {% include nav.html %}
+{% include lang-notice.html %}
 <main id="main">
 {{ content }}
 </main>
 {% include footer.html %}
 {% include search.html %}
+<script src="{{ '/assets/js/lang.js' | relative_url }}" defer></script>
 </body>
 </html>

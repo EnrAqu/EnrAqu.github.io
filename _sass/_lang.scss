@@ -1,0 +1,56 @@
+/* Switch di lingua: `export LANG=...` in testata dopo il cambio, e avviso "Read this in English".
+   Il link dello switch è in _nav.scss. Senza JS (o con movimento ridotto) non compare nulla di tutto questo,
+   a parte l'avviso, che JS toglie da `hidden` solo per chi ha il browser in inglese. */
+
+.lang-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 16px;
+  font: 12px var(--mono);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.lang-notice[hidden] { display: none; }
+.lang-notice a { color: var(--azure); }
+.lang-notice button {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.lang-notice button:hover { color: var(--strong); }
+
+@keyframes lang-type { from { width: 0; } }
+@keyframes lang-blink { 50% { opacity: .35; } }
+@keyframes lang-fade { 0% { opacity: 0; transform: translateY(-6px); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* lo crea lang.js al cambio di lingua e lo toglie dopo ~1 s */
+  .lang-typing {
+    position: fixed;
+    top: 58px;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 20;
+    padding: 6px 12px;
+    font: 13px var(--mono);
+    color: var(--strong);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    pointer-events: none;
+    animation: lang-fade 1s var(--ease) both;
+  }
+  .lang-typing .t-p { color: var(--green); }
+  .lang-typing .lang-cmd {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    animation: lang-type .45s steps(var(--n, 24)) both;
+  }
+}

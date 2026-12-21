@@ -373,6 +373,33 @@ class SiteTest < Minitest::Test
     assert_includes js, "msgEmpty"
   end
 
+  # --- versione inglese: animazione dello switch e avviso -------------------
+
+  def test_lang_switch_animation_motion_guarded
+    inside, outside = split_motion_css
+    assert_includes inside, ".lang-typing", "le regole di .lang-typing devono stare in prefers-reduced-motion: no-preference"
+    refute_includes outside, ".lang-typing", ".lang-typing fuori dal media query"
+    js = File.read(File.join(SITE, "assets/js/lang.js"))
+    %w[langSwitch sessionStorage prefers-reduced-motion].each { |w| assert_includes js, w }
+  end
+
+  def test_en_notice_hidden_without_js
+    notice = page("/posts/hello-world/").at("[data-lang-notice]")
+    refute_nil notice, "avviso mancante su un post italiano con traduzione"
+    assert notice.has_attribute?("hidden"), "l'avviso deve partire nascosto"
+    assert_equal "/en/posts/hello-world/", notice.at("a")["href"]
+    assert_nil page("/en/posts/hello-world/").at("[data-lang-notice]"), "l'avviso è solo per le pagine italiane"
+    assert_nil page("/page2/").at("[data-lang-notice]"), "niente avviso senza traduzione vera"
+    assert_match(/\.lang-notice\[hidden\]\s*\{[^}]*display:\s*none/, css.gsub(/\s+/, " "))
+  end
+
+  def test_lang_js_on_every_page
+    all_html_pages.each do |path, doc|
+      next if path == "/404.html"
+      assert doc.css("script[src]").any? { |s| s["src"].end_with?("/assets/js/lang.js") }, "lang.js mancante in #{path}"
+    end
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"
