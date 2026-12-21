@@ -84,5 +84,13 @@
     padding: 0 16px;
   }
   .site-nav::-webkit-scrollbar { display: none; }
+  /* link più compatti: le quattro voci stanno intere a 390 px (e a 360), anche con le etichette inglesi */
+  .site-nav { gap: 2px; }
+  .site-nav a { font-size: 12.5px; padding: 6px 6px; }
   main, .site-footer { width: calc(100% - 32px); }
+}
+
+/* telefoni stretti (360 px) con le etichette inglesi (~/categories) */
+@media (max-width: 380px) {
+  .site-nav a { font-size: 12px; padding: 6px 4px; }
 }

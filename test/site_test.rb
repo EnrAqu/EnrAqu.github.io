@@ -400,6 +400,20 @@ class SiteTest < Minitest::Test
     end
   end
 
+  # --- mobile: la nav sta intera a 390 px -----------------------------------
+
+  def test_mobile_nav_links_are_compact
+    flat = css.gsub(/\s+/, "")
+    media = flat[/@media\(max-width:720px\)\{(.*?)\}\}/, 1]
+    refute_nil media, "manca il blocco mobile della nav"
+    rule = media[/\.site-nava\{([^}]*)\}/, 1] # il CSS appiattito perde lo spazio
+    refute_nil rule, "manca una regola mobile per .site-nav a"
+    size = rule[/font-size:([\d.]+)px/, 1].to_f
+    assert_operator size, :>=, 12.0, "font troppo piccolo per leggere"
+    assert_operator size, :<, 13.0, "su mobile i link della nav devono essere più piccoli di 13px"
+    assert_match(/padding:/, rule, "su mobile i link della nav devono avere meno padding")
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"
