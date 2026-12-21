@@ -2,30 +2,30 @@
 layout: default
 ---
 {%- assign t = site.data.i18n[page.lang] -%}
-{%- if paginator.page == 1 -%}
+{%- if page.pager.page == 1 -%}
   {% include hero.html %}
   {%- assign base_delay = 0.5 -%}
 {%- else -%}
-  <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> less blog.md <span class="dim">--page {{ paginator.page }}</span></div>
-  <h1 class="page-title rise" style="--d:.05s">{{ t.pager.page_of | replace: "%PAGE%", paginator.page | replace: "%TOTAL%", paginator.total_pages }}</h1>
+  <div class="kicker rise">enrico@azure<span class="dim">:</span>~<span class="dim">$</span> less blog.md <span class="dim">--page {{ page.pager.page }}</span></div>
+  <h1 class="page-title rise" style="--d:.05s">{{ t.pager.page_of | replace: "%PAGE%", page.pager.page | replace: "%TOTAL%", page.pager.total_pages }}</h1>
   {%- assign base_delay = 0.1 -%}
 {%- endif -%}
 
 <div class="tiles">
-  {%- for p in paginator.posts %}
+  {%- for p in page.posts %}
   {%- assign delay = forloop.index0 | times: 0.06 | plus: base_delay %}
   {% include post-tile.html post=p delay=delay %}
   {%- endfor %}
 </div>
 
-{%- if paginator.total_pages > 1 %}
+{%- if page.pager.total_pages > 1 %}
 <nav class="pager" aria-label="{{ t.pager.aria }}">
-  {%- if paginator.previous_page %}
-  <a href="{{ paginator.previous_page_path | relative_url }}">← less --page {{ paginator.previous_page }}</a>
+  {%- if page.pager.previous_page %}
+  <a href="{{ page.pager.previous_path | relative_url }}">← less --page {{ page.pager.previous_page }}</a>
   {%- else %}<span></span>{% endif %}
-  <span class="dim">{{ paginator.page }}/{{ paginator.total_pages }}</span>
-  {%- if paginator.next_page %}
-  <a href="{{ paginator.next_page_path | relative_url }}">less --page {{ paginator.next_page }} →</a>
+  <span class="dim">{{ page.pager.page }}/{{ page.pager.total_pages }}</span>
+  {%- if page.pager.next_page %}
+  <a href="{{ page.pager.next_path | relative_url }}">less --page {{ page.pager.next_page }} →</a>
   {%- else %}<span></span>{% endif %}
 </nav>
 {%- endif %}

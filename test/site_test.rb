@@ -224,6 +224,42 @@ class SiteTest < Minitest::Test
     %w[/tags/ /archives/ /feed.xml].each { |h| assert_includes hrefs, h }
   end
 
+  # --- versione inglese: elenchi per lingua ---------------------------------
+
+  def en_posts_front_matter
+    @en_posts_front_matter ||= Dir.glob(File.join(ROOT, "_posts/en/*.md")).sort.map do |f|
+      YAML.safe_load(File.read(f)[/\A---\n(.*?)\n---/m, 1], permitted_classes: [Date, Time])
+    end.reject { |p| p["published"] == false || p["date"].to_time > Time.now }
+  end
+
+  def index_paths(glob)
+    Dir.glob("#{SITE}/#{glob}/index.html").map { |f| f.delete_prefix(SITE).delete_suffix("index.html") }
+  end
+
+  def test_pages_list_only_their_language
+    it_pages = ["/", "/page2/"] + index_paths("categories/*") + index_paths("tags/*")
+    en_pages = ["/en/"] + index_paths("en/categories/*") + index_paths("en/tags/*")
+    refute_empty en_pages.select { |p| p.start_with?("/en/categories/") }, "mancano le categorie inglesi"
+    it_pages.each do |path|
+      page(path).css("a.tile").each { |t| assert t["href"].start_with?("/posts/"), "tessera non italiana in #{path}: #{t['href']}" }
+    end
+    en_pages.each do |path|
+      tiles = page(path).css("a.tile")
+      refute_empty tiles, "nessuna tessera in #{path}"
+      tiles.each { |t| assert t["href"].start_with?("/en/posts/"), "tessera non inglese in #{path}: #{t['href']}" }
+    end
+  end
+
+  def test_en_home_paginates
+    assert_equal [9, en_posts_front_matter.size].min, page("/en/").css("a.tile").size
+    rest = en_posts_front_matter.size - 9
+    if rest.positive?
+      assert_equal [rest, 9].min, page("/en/page2/").css("a.tile").size
+    else
+      refute File.exist?(File.join(SITE, "en/page2/index.html")), "pagina 2 inglese senza post"
+    end
+  end
+
   # --- Task 3 ---------------------------------------------------------------
 
   BOLLETTA = "/posts/la-bolletta-di-log-analytics-triplicata/"

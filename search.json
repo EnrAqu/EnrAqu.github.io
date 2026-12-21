@@ -2,8 +2,9 @@
 layout: null
 sitemap: false
 ---
+{%- assign lposts = site.posts | where: "lang", page.lang -%}
 [
-{%- for p in site.posts %}
+{%- for p in lposts %}
   {%- include post-style.html post=p %}
   {%- capture text %}{% include plain-text.html content=p.content %}{% endcapture %}
   {%- assign intro = p.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncate: 200, "…" %}

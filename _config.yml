@@ -42,11 +42,8 @@ plugins:
   - jekyll-seo-tag
   - jekyll-feed
   - jekyll-sitemap
-  - jekyll-archives
-  - jekyll-paginate
 
-paginate: 9
-paginate_path: /page:num/
+# Home paginata, categorie e tag: _plugins/i18n_pages.rb (per lingua).
 
 kramdown:
   footnote_backlink: "&#8617;&#xfe0e;"
@@ -105,6 +102,11 @@ defaults:
       # Non cambiare: tutti i link ai post dipendono da questo permalink.
       permalink: /posts/:title/
   - scope:
+      path: _posts/en
+      type: posts
+    values:
+      permalink: /en/posts/:title/
+  - scope:
       path: _drafts
     values:
       comments: false
@@ -138,12 +140,3 @@ exclude:
   - memory
   - test
   - .superpowers
-
-jekyll-archives:
-  enabled: [categories, tags]
-  layouts:
-    category: category
-    tag: tag
-  permalinks:
-    tag: /tags/:name/
-    category: /categories/:name/

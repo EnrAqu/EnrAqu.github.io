@@ -8,8 +8,6 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag"
   gem "jekyll-feed"
   gem "jekyll-sitemap"
-  gem "jekyll-archives"
-  gem "jekyll-paginate"
 end
 
 group :test do
