@@ -389,7 +389,7 @@ class SiteTest < Minitest::Test
     assert notice.has_attribute?("hidden"), "l'avviso deve partire nascosto"
     assert_equal "/en/posts/hello-world/", notice.at("a")["href"]
     assert_nil page("/en/posts/hello-world/").at("[data-lang-notice]"), "l'avviso è solo per le pagine italiane"
-    assert_nil page("/page2/").at("[data-lang-notice]"), "niente avviso senza traduzione vera"
+    assert_nil page("/tags/bicep/").at("[data-lang-notice]"), "niente avviso senza traduzione vera (i tag non si traducono)"
     assert_match(/\.lang-notice\[hidden\]\s*\{[^}]*display:\s*none/, css.gsub(/\s+/, " "))
   end
 
